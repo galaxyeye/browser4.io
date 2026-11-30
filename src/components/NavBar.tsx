@@ -10,7 +10,7 @@ export const navLinks = [
     { label: 'nav.features', href: '#features' },
     { label: 'nav.capabilities', href: '#capabilities' },
     { label: 'nav.code', href: '#code-examples' },
-    { label: 'nav.showcase', href: '/showcase.html' },
+    { label: 'nav.showcase', href: '/showcase.html', external: true },
     { label: 'nav.useCases', href: '#use-cases' },
     { label: 'nav.vision', href: '#vision' },
     { label: 'nav.compare', href: '#/compare' }
@@ -34,7 +34,13 @@ export default function NavBar() {
                 </a>
                 <nav className={`hidden md:flex items-center gap-8 text-sm ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
                     {navLinks.map((link) => (
-                        <a key={link.href} href={link.href} className="transition hover:text-current">
+                        <a
+                            key={link.href}
+                            href={link.href}
+                            className="transition hover:text-current"
+                            target={link.external ? '_blank' : undefined}
+                            rel={link.external ? 'noopener noreferrer' : undefined}
+                        >
                             {t(link.label)}
                         </a>
                     ))}
@@ -87,7 +93,14 @@ export default function NavBar() {
                     isDark ? 'border-white/5 bg-slate-950/95 text-slate-300' : 'border-slate-200 bg-white text-slate-600'
                 }`}>
                     {navLinks.map((link) => (
-                        <a key={link.href} href={link.href} onClick={handleNavClick} className="py-1">
+                        <a
+                            key={link.href}
+                            href={link.href}
+                            onClick={handleNavClick}
+                            className="py-1"
+                            target={link.external ? '_blank' : undefined}
+                            rel={link.external ? 'noopener noreferrer' : undefined}
+                        >
                             {t(link.label)}
                         </a>
                     ))}
