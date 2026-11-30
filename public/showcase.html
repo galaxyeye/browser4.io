@@ -130,6 +130,31 @@
   </div>
 </footer>
 
+<!-- Prompt Modal -->
+<div id="promptModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm" role="dialog" aria-modal="true">
+  <div class="w-full max-w-3xl max-h-[85vh] flex flex-col bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden animate-[fadeIn_.15s_ease-out]">
+    <!-- Header -->
+    <div class="flex items-start justify-between gap-4 p-5 border-b border-slate-200 dark:border-slate-800">
+      <div class="min-w-0 flex-1">
+        <div id="modalTitle" class="text-lg font-bold leading-snug truncate"></div>
+        <div id="modalDesc" class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2 leading-relaxed"></div>
+      </div>
+      <button id="modalClose" type="button" class="shrink-0 p-2 -m-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 dark:hover:text-slate-200 dark:hover:bg-slate-800 transition" aria-label="Close">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <!-- Prompt -->
+    <div class="relative flex-1 overflow-hidden">
+      <button id="modalCopy" type="button" class="absolute top-3 right-3 z-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800/85 hover:bg-slate-700 text-white text-xs font-medium transition" aria-label="Copy Prompt">
+        <svg class="ic-copy w-3.5 h-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <svg class="ic-check w-3.5 h-3.5 hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        <span class="copy-label">Copy</span>
+      </button>
+      <pre id="modalPrompt" class="h-full max-h-[calc(85vh-140px)] overflow-auto m-0 p-5 text-xs leading-relaxed bg-slate-950 text-slate-100 whitespace-pre-wrap break-words font-mono"></pre>
+    </div>
+  </div>
+</div>
+
 <script>
 /* ===== i18n strings ===== */
 const STR = {
@@ -274,6 +299,10 @@ function onData(data) {
 /* ===== Render ===== */
 function render() {
   updateTopBarLabels();
+  // Reset case store so indices map fresh for this render
+  window.__caseStore = [];
+  window.__caseIdx = 0;
+
   // Hero stats
   const totalCats = DATA.categories.length;
   const totalCases = DATA.categories.reduce((a, c) => a + c.examples.length, 0);
@@ -414,6 +443,15 @@ function renderSection(cat, filtered) {
 function renderCard(ex) {
   const meta = DIFFICULTY_META[ex.difficulty];
   const diffLabel = STR[LANG].difficulty[ex.difficulty];
+  const idx = window.__caseIdx++;
+  window.__caseStore.push({
+    title: ex.title[LANG],
+    desc: ex.desc[LANG],
+    stack: ex.tech[LANG],
+    prompt: ex.prompt[LANG],
+    difficulty: STR[LANG].difficulty[ex.difficulty],
+    emoji: ex.emoji,
+  });
   return `<div class="group rounded-2xl border border-slate-200 bg-white/70 p-5 transition hover:-translate-y-0.5 hover:border-sky-500/40 hover:shadow-lg hover:shadow-slate-200/50 dark:border-slate-800 dark:bg-slate-900/70 dark:hover:shadow-none">
     <div class="flex items-start justify-between gap-3 mb-3">
       <div class="flex items-center gap-2 min-w-0">
@@ -429,53 +467,67 @@ function renderCard(ex) {
     <div class="text-[10px] text-slate-500 dark:text-slate-500 font-medium mb-3">
       <span class="opacity-70">${STR[LANG].card.stack}:</span> ${ex.tech[LANG]}
     </div>
-    <button class="toggle-btn inline-flex items-center gap-1 text-xs font-medium text-sky-600 dark:text-sky-400 hover:text-sky-500" aria-expanded="false">
-      <svg class="chev w-3.5 h-3.5 transition" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-      <span class="label">${STR[LANG].card.showPrompt}</span>
+    <button class="prompt-btn inline-flex items-center gap-1 text-xs font-medium text-sky-600 dark:text-sky-400 hover:text-sky-500" data-case-idx="${window.__caseIdx++}" aria-label="${STR[LANG].card.showPrompt}">
+      <svg class="w-3.5 h-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      <span>${STR[LANG].card.showPrompt}</span>
     </button>
-    <div class="prompt-box hidden mt-3 relative">
-      <pre class="text-xs leading-relaxed p-3 pr-11 rounded-xl bg-slate-950 text-slate-100 overflow-x-auto whitespace-pre-wrap break-words">${escapeHtml(ex.prompt[LANG])}</pre>
-      <button class="copy-btn absolute top-2 right-2 p-1.5 rounded-md text-slate-400 hover:text-white hover:bg-white/10 transition" aria-label="${STR[LANG].card.copy}">
-        <svg class="ic-copy w-3.5 h-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-        <svg class="ic-check w-3.5 h-3.5 hidden text-emerald-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-      </button>
-    </div>
   </div>`;
 }
 
 function bindCards() {
-  document.querySelectorAll('.toggle-btn').forEach(btn => {
+  // Open modal
+  document.querySelectorAll('.prompt-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      const box = btn.parentElement.querySelector('.prompt-box');
-      const chev = btn.querySelector('.chev');
-      const label = btn.querySelector('.label');
-      const isOpen = !box.classList.contains('hidden');
-      box.classList.toggle('hidden');
-      btn.setAttribute('aria-expanded', !isOpen);
-      chev.style.transform = isOpen ? '' : 'rotate(180deg)';
-      label.textContent = isOpen ? STR[LANG].card.showPrompt : STR[LANG].card.hidePrompt;
-    });
-  });
-  document.querySelectorAll('.copy-btn').forEach(btn => {
-    btn.addEventListener('click', async () => {
-      const pre = btn.parentElement.querySelector('pre');
-      const text = pre.textContent;
-      try {
-        await navigator.clipboard.writeText(text);
-        const icCopy = btn.querySelector('.ic-copy');
-        const icCheck = btn.querySelector('.ic-check');
-        icCopy.classList.add('hidden');
-        icCheck.classList.remove('hidden');
-        btn.setAttribute('aria-label', STR[LANG].card.copied);
-        setTimeout(() => {
-          icCopy.classList.remove('hidden');
-          icCheck.classList.add('hidden');
-          btn.setAttribute('aria-label', STR[LANG].card.copy);
-        }, 2000);
-      } catch { /* ignore */ }
+      const idx = Number(btn.dataset.caseIdx);
+      const item = window.__caseStore[idx];
+      if (!item) return;
+      openModal(item);
     });
   });
 }
+
+/* ===== Prompt Modal ===== */
+const modal = document.getElementById('promptModal');
+function openModal({ title, desc, prompt }) {
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalDesc').textContent = desc;
+  document.getElementById('modalPrompt').textContent = prompt;
+  // reset copy button
+  const copyBtn = document.getElementById('modalCopy');
+  copyBtn.querySelector('.ic-copy').classList.remove('hidden');
+  copyBtn.querySelector('.ic-check').classList.add('hidden');
+  copyBtn.querySelector('.copy-label').textContent = STR[LANG].card.copy;
+  copyBtn.setAttribute('aria-label', STR[LANG].card.copy);
+  modal.classList.remove('hidden');
+  // Prevent body scroll
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  modal.classList.add('hidden');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+});
+modal.addEventListener('click', (e) => {
+  if (e.target === modal) closeModal();
+});
+document.getElementById('modalClose').addEventListener('click', closeModal);
+document.getElementById('modalCopy').addEventListener('click', async () => {
+  const text = document.getElementById('modalPrompt').textContent;
+  try {
+    await navigator.clipboard.writeText(text);
+    const btn = document.getElementById('modalCopy');
+    btn.querySelector('.ic-copy').classList.add('hidden');
+    btn.querySelector('.ic-check').classList.remove('hidden');
+    btn.setAttribute('aria-label', STR[LANG].card.copied);
+    setTimeout(() => {
+      btn.querySelector('.ic-copy').classList.remove('hidden');
+      btn.querySelector('.ic-check').classList.add('hidden');
+      btn.setAttribute('aria-label', STR[LANG].card.copy);
+    }, 2000);
+  } catch { /* ignore */ }
+});
 
 function escapeHtml(s) {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
