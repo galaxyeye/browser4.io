@@ -333,6 +333,57 @@
     "copy": "复制",
     "copied": "已复制"
   },
+  "webConsole": {
+    "badge": "网页 Agent 控制台",
+    "title": "后端自带的网页控制台",
+    "subtitle": "提交任务、实时查看每一步、中途插话、阅读排版好的结果——无需终端，也无需额外安装。",
+    "quickstart": {
+      "label": "三步打开",
+      "step1": "确认后端正在运行——页面由它提供。",
+      "step2": "用任意浏览器打开 agent.html。",
+      "step3": "写一句任务，按 Ctrl+Enter 提交；单独按 Enter 只是换行。",
+      "commandLabel": "确认后端",
+      "copy": "复制",
+      "copied": "已复制",
+      "note": "控制台随运行时包一起分发：无需安装、无需登录、无需构建。改过端口的话，把 18182 换成你的端口。"
+    },
+    "areas": {
+      "sidebar": {
+        "title": "侧边栏——会话",
+        "description": "按工作区分组列出后端记得的所有会话，点击即可切换，并恢复该会话的对话上下文。"
+      },
+      "composer": {
+        "title": "输入区",
+        "description": "写任务、选工作区，按 Ctrl+Enter 提交。任务运行时同一个按钮变成停止；此时输入一句话则作为插话，纠正正在进行的这一步。"
+      },
+      "run": {
+        "title": "执行过程——实时追溯",
+        "description": "订阅 SSE 事件流：模型每说一句「下一步意图」就展开成一张卡片，背后的工具调用折叠在下面，可逐条展开或只看意图。"
+      },
+      "result": {
+        "title": "结果卡片",
+        "description": "状态徽标、模型写的标题、任务原文与 Markdown 结论，随后以双列网格展示关键发现、字段、写出的文件、链接等证据。"
+      },
+      "appearance": {
+        "title": "浅色 / 深色",
+        "description": "默认跟随系统，也可以在设置里固定。首次渲染就用正确的配色，不会出现深色闪屏。"
+      },
+      "session": {
+        "title": "会话衔接",
+        "description": "页面可从 URL 接收会话或任务，所以终端里打印的链接打开后，落在完全相同的会话上。"
+      }
+    },
+    "notes": {
+      "session": {
+        "title": "与终端共享同一个会话",
+        "description": "agent run -i 的横幅会打印带会话 id 的网页链接。点开后侧边栏、对话上下文和任务列表都已就位；页面也直接支持 ?session= 与 ?task=。"
+      },
+      "unattended": {
+        "title": "按无人值守策略提交",
+        "description": "控制台按后端的无人值守访问策略执行，不会弹逐项审批。需要逐步确认时，请使用 agent run -i 的 /approve。"
+      }
+    }
+  },
   "useCases": {
     "label": "真实场景",
     "title": "使用案例",

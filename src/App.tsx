@@ -4,6 +4,7 @@ import Features from './components/Features';
 import Capabilities from './components/Capabilities';
 import UseCases from './components/UseCases';
 import CodeExamples from './components/CodeExamples';
+import WebConsole from './components/WebConsole';
 import Vision from './components/Vision';
 import Compare from './components/Compare';
 import Footer from './components/Footer';
@@ -51,6 +52,7 @@ function App() {
                     <Features />
                     <Capabilities />
                     <CodeExamples />
+                    <WebConsole />
                     <UseCases />
                     <Vision />
                 </>

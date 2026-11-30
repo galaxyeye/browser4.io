@@ -333,6 +333,57 @@
     "copy": "Copy",
     "copied": "Copied"
   },
+  "webConsole": {
+    "badge": "Web Agent Console",
+    "title": "A web console built into the backend",
+    "subtitle": "Run tasks, watch every step live, steer mid-run and read formatted results — no terminal or extra install required.",
+    "quickstart": {
+      "label": "Open in three steps",
+      "step1": "Make sure the backend is running — it serves the page.",
+      "step2": "Open agent.html in any browser.",
+      "step3": "Type a task and press Ctrl+Enter. A bare Enter is just a newline.",
+      "commandLabel": "Check the backend",
+      "copy": "Copy",
+      "copied": "Copied",
+      "note": "The console ships with the runtime bundle: no install, no login, no build step. If you changed the port, replace 18182 with yours."
+    },
+    "areas": {
+      "sidebar": {
+        "title": "Sidebar — sessions",
+        "description": "Lists every session the backend remembers, grouped by workspace. Click one to switch and restore its conversation context."
+      },
+      "composer": {
+        "title": "Composer",
+        "description": "Type a task, choose the workspace, submit with Ctrl+Enter. While a task runs the same button stops it, and a typed line steers the running step."
+      },
+      "run": {
+        "title": "Run panel — live trace",
+        "description": "Streams SSE events: each stated intent becomes a card with its tool calls folded underneath; expand a card or keep an intent-only reading view."
+      },
+      "result": {
+        "title": "Result card",
+        "description": "Status badge, model-written title, the original instruction and a Markdown conclusion, followed by evidence sections in a two-column grid."
+      },
+      "appearance": {
+        "title": "Light / dark",
+        "description": "Follows your OS by default and can be pinned in Settings. The first paint already uses the right palette, so there is no flash."
+      },
+      "session": {
+        "title": "Session handoff",
+        "description": "The page accepts a session or task from the URL, so a link from the terminal lands on the exact same conversation."
+      }
+    },
+    "notes": {
+      "session": {
+        "title": "Same session as the terminal",
+        "description": "agent run -i prints a web console link with the session id in its banner. Open it and the sidebar, context and task list are already in place; the page also accepts ?session= and ?task= directly."
+      },
+      "unattended": {
+        "title": "Unattended by design",
+        "description": "The console submits under the backend's unattended access policy, so it does not ask for per-action approval. Use agent run -i and /approve when you want to confirm each step."
+      }
+    }
+  },
   "useCases": {
     "label": "real-world plays",
     "title": "Use Cases",
