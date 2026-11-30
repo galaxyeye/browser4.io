@@ -10,6 +10,7 @@ export const navLinks = [
     { label: 'nav.features', href: '#features' },
     { label: 'nav.capabilities', href: '#capabilities' },
     { label: 'nav.code', href: '#code-examples' },
+    { label: 'nav.showcase', href: '#/showcase' },
     { label: 'nav.useCases', href: '#use-cases' },
     { label: 'nav.vision', href: '#vision' },
     { label: 'nav.compare', href: '#/compare' }

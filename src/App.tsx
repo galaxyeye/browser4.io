@@ -7,6 +7,7 @@ import CodeExamples from './components/CodeExamples';
 import WebConsole from './components/WebConsole';
 import Vision from './components/Vision';
 import Compare from './components/Compare';
+import Showcase from './components/Showcase';
 import Footer from './components/Footer';
 import NavBar from './components/NavBar';
 import { useTheme } from './theme/ThemeProvider';
@@ -27,9 +28,10 @@ function App() {
     const { theme } = useTheme();
     const hash = useHashRoute();
     const isCompare = hash.startsWith('#/compare');
+    const isShowcase = hash.startsWith('#/showcase');
 
     useEffect(() => {
-        if (isCompare) {
+        if (isCompare || isShowcase) {
             window.scrollTo({ top: 0 });
             return;
         }
@@ -46,6 +48,8 @@ function App() {
             <NavBar />
             {isCompare ? (
                 <Compare />
+            ) : isShowcase ? (
+                <Showcase />
             ) : (
                 <>
                     <Hero />
