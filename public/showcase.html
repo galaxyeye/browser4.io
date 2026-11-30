@@ -82,30 +82,34 @@
     </div>
   </section>
 
-  <!-- Filter bar -->
-  <div class="max-w-7xl mx-auto px-6">
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
-      <!-- Difficulty filter -->
-      <div class="inline-flex items-center gap-1 p-1 rounded-xl border border-slate-200 bg-slate-100/80 dark:border-slate-800 dark:bg-slate-900/80 self-start">
-        <span class="px-3 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400" data-i18n="filter.difficulty">难度</span>
-        <button data-diff="all" class="diff-btn px-3 py-1.5 rounded-lg text-xs font-medium transition">全部</button>
-        <button data-diff="easy" class="diff-btn px-3 py-1.5 rounded-lg text-xs font-medium transition">🟢 入门</button>
-        <button data-diff="medium" class="diff-btn px-3 py-1.5 rounded-lg text-xs font-medium transition">🟡 进阶</button>
-        <button data-diff="hard" class="diff-btn px-3 py-1.5 rounded-lg text-xs font-medium transition">🔴 高级</button>
+  <!-- Sticky filter bar + chips -->
+  <div class="sticky top-0 z-20 backdrop-blur-lg bg-white/85 dark:bg-slate-950/85 border-b border-slate-200/70 dark:border-slate-800/70 shadow-sm">
+    <div class="max-w-7xl mx-auto px-6 py-3">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-2">
+        <!-- Difficulty filter -->
+        <div class="inline-flex items-center gap-1 p-1 rounded-xl border border-slate-200 bg-slate-100/80 dark:border-slate-800 dark:bg-slate-900/80 self-start">
+          <span class="px-3 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400" data-i18n="filter.difficulty">难度</span>
+          <button data-diff="all" class="diff-btn px-3 py-1.5 rounded-lg text-xs font-medium transition">全部</button>
+          <button data-diff="easy" class="diff-btn px-3 py-1.5 rounded-lg text-xs font-medium transition">🟢 入门</button>
+          <button data-diff="medium" class="diff-btn px-3 py-1.5 rounded-lg text-xs font-medium transition">🟡 进阶</button>
+          <button data-diff="hard" class="diff-btn px-3 py-1.5 rounded-lg text-xs font-medium transition">🔴 高级</button>
+        </div>
+        <button id="btnReset" class="hidden text-sm font-medium text-sky-600 dark:text-sky-400 hover:text-sky-500 self-start sm:self-auto" data-i18n="filter.reset">重置筛选</button>
       </div>
-      <button id="btnReset" class="hidden text-sm font-medium text-sky-600 dark:text-sky-400 hover:text-sky-500 self-start sm:self-auto" data-i18n="filter.reset">重置筛选</button>
-    </div>
 
-    <!-- Search -->
-    <div class="mb-6 relative">
-      <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-      <input id="searchInput" type="search" class="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500" placeholder="">
-    </div>
+      <div class="flex flex-col md:flex-row gap-2 md:items-center">
+        <!-- Search -->
+        <div class="relative md:w-72 shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="searchInput" type="search" class="w-full pl-11 pr-4 py-2 rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500" placeholder="">
+        </div>
 
-    <!-- Category chips -->
-    <div id="chips" class="mb-10">
-      <div class="flex flex-wrap gap-2">
-        <!-- Filled by JS -->
+        <!-- Category chips -->
+        <div id="chips" class="min-w-0 flex-1">
+          <div class="flex flex-wrap gap-1.5">
+            <!-- Filled by JS -->
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -386,7 +390,7 @@ function renderChips() {
 function renderSection(cat, filtered) {
   const catCount = filtered.length;
   const catTotal = cat.examples.length;
-  return `<section id="${cat.id}" class="scroll-mt-24">
+  return `<section id="${cat.id}" class="scroll-mt-48">
     <div class="mb-6 sm:mb-8">
       <div class="flex items-center gap-3 mb-2">
         <span class="text-2xl" aria-hidden="true">${cat.icon}</span>
