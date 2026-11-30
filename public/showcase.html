@@ -299,10 +299,6 @@ function onData(data) {
 /* ===== Render ===== */
 function render() {
   updateTopBarLabels();
-  // Reset case store so indices map fresh for this render
-  window.__caseStore = [];
-  window.__caseIdx = 0;
-
   // Hero stats
   const totalCats = DATA.categories.length;
   const totalCases = DATA.categories.reduce((a, c) => a + c.examples.length, 0);
@@ -443,15 +439,6 @@ function renderSection(cat, filtered) {
 function renderCard(ex) {
   const meta = DIFFICULTY_META[ex.difficulty];
   const diffLabel = STR[LANG].difficulty[ex.difficulty];
-  const idx = window.__caseIdx++;
-  window.__caseStore.push({
-    title: ex.title[LANG],
-    desc: ex.desc[LANG],
-    stack: ex.tech[LANG],
-    prompt: ex.prompt[LANG],
-    difficulty: STR[LANG].difficulty[ex.difficulty],
-    emoji: ex.emoji,
-  });
   return `<div class="group rounded-2xl border border-slate-200 bg-white/70 p-5 transition hover:-translate-y-0.5 hover:border-sky-500/40 hover:shadow-lg hover:shadow-slate-200/50 dark:border-slate-800 dark:bg-slate-900/70 dark:hover:shadow-none">
     <div class="flex items-start justify-between gap-3 mb-3">
       <div class="flex items-center gap-2 min-w-0">
@@ -467,21 +454,29 @@ function renderCard(ex) {
     <div class="text-[10px] text-slate-500 dark:text-slate-500 font-medium mb-3">
       <span class="opacity-70">${STR[LANG].card.stack}:</span> ${ex.tech[LANG]}
     </div>
-    <button class="prompt-btn inline-flex items-center gap-1 text-xs font-medium text-sky-600 dark:text-sky-400 hover:text-sky-500" data-case-idx="${window.__caseIdx++}" aria-label="${STR[LANG].card.showPrompt}">
+    <button type="button" class="prompt-btn inline-flex items-center gap-1 text-xs font-medium text-sky-600 dark:text-sky-400 hover:text-sky-500" aria-label="${STR[LANG].card.showPrompt}">
       <svg class="w-3.5 h-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
       <span>${STR[LANG].card.showPrompt}</span>
     </button>
+    <!-- Hidden prompt source for modal -->
+    <pre class="prompt-src hidden">${escapeHtml(ex.prompt[LANG])}</pre>
   </div>`;
 }
 
 function bindCards() {
-  // Open modal
+  // Open modal — read prompt from sibling hidden <pre> in the same card
   document.querySelectorAll('.prompt-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      const idx = Number(btn.dataset.caseIdx);
-      const item = window.__caseStore[idx];
-      if (!item) return;
-      openModal(item);
+      const card = btn.closest('.group');
+      if (!card) return;
+      const titleEl = card.querySelector('h4');
+      const descEl = card.querySelector('p.line-clamp-2');
+      const promptEl = card.querySelector('.prompt-src');
+      openModal({
+        title: titleEl ? titleEl.textContent.trim() : '',
+        desc: descEl ? descEl.textContent.trim() : '',
+        prompt: promptEl ? promptEl.textContent : '',
+      });
     });
   });
 }
