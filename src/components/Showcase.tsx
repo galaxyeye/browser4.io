@@ -30,9 +30,11 @@ function CaseCard({ caseItem, categoryId }: { caseItem: ShowcaseCase; categoryId
     const isZh = i18n.language.startsWith('zh');
     const meta = DIFFICULTY_META[caseItem.difficulty];
 
+    const currentPrompt = isZh ? caseItem.promptZh : caseItem.promptEn;
+
     const copy = async () => {
         try {
-            await navigator.clipboard.writeText(caseItem.prompt);
+            await navigator.clipboard.writeText(currentPrompt);
             setCopied(true);
             setTimeout(() => setCopied(false), 2000);
         } catch {
@@ -48,7 +50,7 @@ function CaseCard({ caseItem, categoryId }: { caseItem: ShowcaseCase; categoryId
             <div className="flex items-start justify-between gap-3 mb-3">
                 <div className="flex items-center gap-2 min-w-0">
                     <span className="text-xl shrink-0" aria-hidden="true">{caseItem.emoji}</span>
-                    <h4 className="font-semibold text-sm leading-snug truncate">{caseItem.titleZh}</h4>
+                    <h4 className="font-semibold text-sm leading-snug truncate">{isZh ? caseItem.titleZh : caseItem.titleEn}</h4>
                 </div>
                 <span className={clsx(
                     'inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[10px] font-medium shrink-0',
@@ -60,11 +62,11 @@ function CaseCard({ caseItem, categoryId }: { caseItem: ShowcaseCase; categoryId
             </div>
 
             <p className="text-xs text-slate-600 dark:text-slate-400 mb-3 line-clamp-2 leading-relaxed">
-                {caseItem.descZh}
+                {isZh ? caseItem.descZh : caseItem.descEn}
             </p>
 
             <div className="text-[10px] text-slate-500 dark:text-slate-500 font-medium mb-3">
-                <span className="opacity-70">{isZh ? '技术栈' : 'Stack'}:</span> {caseItem.stackZh}
+                <span className="opacity-70">{isZh ? '技术栈' : 'Stack'}:</span> {isZh ? caseItem.stackZh : caseItem.stackEn}
             </div>
 
             <button
@@ -80,7 +82,7 @@ function CaseCard({ caseItem, categoryId }: { caseItem: ShowcaseCase; categoryId
             {open && (
                 <div className="mt-3 relative">
                     <pre className="text-xs leading-relaxed p-3 pr-11 rounded-xl bg-slate-950 text-slate-100 overflow-x-auto whitespace-pre-wrap break-words font-mono">
-{caseItem.prompt}
+{currentPrompt}
                     </pre>
                     <button
                         type="button"
