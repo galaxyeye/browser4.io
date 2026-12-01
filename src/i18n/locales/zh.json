@@ -48,7 +48,9 @@
       "psMethod": "Windows PowerShell — 一行命令",
       "psCommand": "irm https://browser4.oss-cn-beijing.aliyuncs.com/scripts/install-browser4-cli.ps1 | iex",
       "copyButton": "复制",
-      "copied": "已复制"
+      "copied": "已复制",
+      "showMore": "更多安装方式",
+      "showLess": "收起"
     }
   },
   "features": {

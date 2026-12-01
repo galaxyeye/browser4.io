@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Bot, Copy, Check, Github, Terminal, Sparkles } from 'lucide-react';
+import { Bot, Copy, Check, Github, Terminal, Sparkles, ChevronDown, ChevronUp } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import clsx from 'clsx';
 import { useTheme } from '../theme/ThemeProvider';
@@ -10,12 +10,82 @@ const VERB_KEYS = ['browse', 'automate', 'observe', 'scrape', 'study', 'investig
 const ADJECTIVE_KEYS = ['fast', 'powerful', 'intelligent', 'optimized'];
 const ADJECTIVE_ROTATION_INTERVAL_MS = 15_000;
 
+interface InstallMethod {
+    key: string;
+    command: string;
+    label?: string;
+    prompt?: boolean;
+    recommended?: boolean;
+}
+
+function InstallMethodRow({
+    method,
+    copiedKey,
+    handleCopy,
+    isDark,
+    t,
+}: {
+    method: InstallMethod;
+    copiedKey: string | null;
+    handleCopy: (text: string, key: string) => void;
+    isDark: boolean;
+    t: (key: string) => string;
+}) {
+    return (
+        <div>
+            {method.label ? (
+                <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-500 mb-1 mt-2 first:mt-0">
+                    <span>{method.label}</span>
+                    {method.recommended ? (
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-[10px] font-semibold">
+                            <Sparkles className="w-3 h-3" />
+                            {t('hero.install.recommendedBadge')}
+                        </span>
+                    ) : null}
+                </div>
+            ) : null}
+            <div className="flex items-center gap-2 group">
+                <code className={clsx(
+                    'flex-1 font-mono text-sm rounded-lg px-4 py-2 select-all',
+                    isDark
+                        ? 'bg-slate-950 text-slate-200 border'
+                        : 'bg-slate-900 text-slate-100 border',
+                    method.prompt
+                        ? 'border-emerald-500/40'
+                        : (isDark ? 'border-slate-800' : 'border-slate-700')
+                )}>
+                    {!method.prompt ? <span className="text-slate-500 select-none">$ </span> : null}
+                    {method.command}
+                </code>
+                <button
+                    onClick={() => handleCopy(method.command, method.key)}
+                    className={clsx(
+                        'shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border text-xs transition-all',
+                        isDark
+                            ? 'border-slate-700 text-slate-400 hover:border-slate-500 hover:text-white'
+                            : 'border-slate-200 text-slate-500 hover:border-slate-400 hover:text-slate-700'
+                    )}
+                    title={t('hero.install.copyButton')}
+                >
+                    {copiedKey === method.key ? (
+                        <Check className="w-3.5 h-3.5 text-emerald-500" />
+                    ) : (
+                        <Copy className="w-3.5 h-3.5" />
+                    )}
+                    <span>{copiedKey === method.key ? t('hero.install.copied') : t('hero.install.copyButton')}</span>
+                </button>
+            </div>
+        </div>
+    );
+}
+
 export default function Hero() {
     const { t, i18n } = useTranslation();
     const { isDark } = useTheme();
     const [verbIndex, setVerbIndex] = useState(0);
     const [adjectiveIndex, setAdjectiveIndex] = useState(() => Math.floor(Math.random() * ADJECTIVE_KEYS.length));
     const [copiedKey, setCopiedKey] = useState<string | null>(null);
+    const [showAllMethods, setShowAllMethods] = useState(false);
     
     // Get translated verbs and calculate max width.
     // CJK characters are ~1em wide, Latin characters ~1ch wide.
@@ -142,52 +212,44 @@ export default function Hero() {
                             </span>
                         </div>
                         <div className="p-5 space-y-2">
-                            {installMethods.map((method) => (
-                                <div key={method.key}>
-                                    {method.label ? (
-                                        <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-500 mb-1 mt-2 first:mt-0">
-                                            <span>{method.label}</span>
-                                            {method.recommended ? (
-                                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-[10px] font-semibold">
-                                                    <Sparkles className="w-3 h-3" />
-                                                    {t('hero.install.recommendedBadge')}
-                                                </span>
-                                            ) : null}
-                                        </div>
-                                    ) : null}
-                                    <div className="flex items-center gap-2 group">
-                                        <code className={clsx(
-                                            'flex-1 font-mono text-sm rounded-lg px-4 py-2 select-all',
-                                            isDark
-                                                ? 'bg-slate-950 text-slate-200 border'
-                                                : 'bg-slate-900 text-slate-100 border',
-                                            method.prompt
-                                                ? 'border-emerald-500/40'
-                                                : (isDark ? 'border-slate-800' : 'border-slate-700')
-                                        )}>
-                                            {!method.prompt ? <span className="text-slate-500 select-none">$ </span> : null}
-                                            {method.command}
-                                        </code>
-                                        <button
-                                            onClick={() => handleCopy(method.command, method.key)}
-                                            className={clsx(
-                                                'shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border text-xs transition-all',
-                                                isDark
-                                                    ? 'border-slate-700 text-slate-400 hover:border-slate-500 hover:text-white'
-                                                    : 'border-slate-200 text-slate-500 hover:border-slate-400 hover:text-slate-700'
-                                            )}
-                                            title={t('hero.install.copyButton')}
-                                        >
-                                            {copiedKey === method.key ? (
-                                                <Check className="w-3.5 h-3.5 text-emerald-500" />
-                                            ) : (
-                                                <Copy className="w-3.5 h-3.5" />
-                                            )}
-                                            <span>{copiedKey === method.key ? t('hero.install.copied') : t('hero.install.copyButton')}</span>
-                                        </button>
-                                    </div>
+                            {installMethods
+                                .filter((m) => m.recommended)
+                                .map((method) => (
+                                    <InstallMethodRow key={method.key} method={method} copiedKey={copiedKey} handleCopy={handleCopy} isDark={isDark} t={t} />
+                                ))}
+                            <div className={clsx(
+                                'overflow-hidden transition-all duration-300 ease-in-out',
+                                showAllMethods ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+                            )}>
+                                <div className="space-y-2 pt-2">
+                                    {installMethods
+                                        .filter((m) => !m.recommended)
+                                        .map((method) => (
+                                            <InstallMethodRow key={method.key} method={method} copiedKey={copiedKey} handleCopy={handleCopy} isDark={isDark} t={t} />
+                                        ))}
                                 </div>
-                            ))}
+                            </div>
+                            <button
+                                onClick={() => setShowAllMethods((v) => !v)}
+                                className={clsx(
+                                    'w-full flex items-center justify-center gap-1.5 py-2 text-xs font-medium rounded-lg border transition-all mt-2',
+                                    isDark
+                                        ? 'border-slate-700 text-slate-400 hover:border-slate-500 hover:text-slate-200'
+                                        : 'border-slate-200 text-slate-500 hover:border-slate-400 hover:text-slate-700'
+                                )}
+                            >
+                                {showAllMethods ? (
+                                    <>
+                                        <ChevronUp className="w-3.5 h-3.5" />
+                                        {t('hero.install.showLess')}
+                                    </>
+                                ) : (
+                                    <>
+                                        <ChevronDown className="w-3.5 h-3.5" />
+                                        {t('hero.install.showMore')}
+                                    </>
+                                )}
+                            </button>
                         </div>
                     </div>
                 </div>
