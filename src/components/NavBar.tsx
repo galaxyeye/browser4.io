@@ -30,7 +30,7 @@ export default function NavBar() {
         }`}>
             <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
                 <a href="#hero" className="inline-flex items-center gap-2.5 font-semibold text-xl tracking-tight">
-                    <img src="/b4-icon.png" alt="" className="w-8 h-8 rounded-lg" />
+                    <span aria-hidden="true" className="inline-flex w-8 h-8 items-center justify-center rounded-lg bg-gradient-to-br from-sky-500 to-emerald-500 text-white text-[13px] leading-none font-bold tracking-tight shadow-sm shadow-sky-500/30">B4</span>
                     <span>Browser4</span>
                 </a>
                 <nav className={`hidden md:flex items-center gap-8 text-sm ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
