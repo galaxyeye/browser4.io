@@ -83,16 +83,24 @@
   </section>
 
   <!-- Sticky filter bar + chips -->
-  <div class="sticky top-0 z-20 backdrop-blur-lg bg-white/85 dark:bg-slate-950/85 border-b border-slate-200/70 dark:border-slate-800/70 shadow-sm">
-    <div class="max-w-7xl mx-auto px-6 py-3">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-2">
+  <div id="filterBar" class="sticky top-[57px] z-20 backdrop-blur-lg bg-white/85 dark:bg-slate-950/85 border-b border-slate-200/70 dark:border-slate-800/70 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 sm:py-3">
+      <!-- Mobile: compact toggle, keeps the sticky bar short -->
+      <button id="filterToggle" type="button" class="md:hidden w-full flex items-center gap-2 py-1.5 text-sm font-medium text-slate-600 dark:text-slate-300" aria-expanded="false" aria-controls="filterPanel">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></svg>
+        <span id="filterSummary" class="min-w-0 flex-1 truncate text-left" data-i18n="filter.label">筛选</span>
+        <svg class="chev w-4 h-4 shrink-0 text-slate-400 transition-transform" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+
+      <div id="filterPanel" class="hidden md:block">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-3 mb-2 sm:mb-3">
         <!-- Difficulty filter -->
-        <div class="inline-flex items-center gap-1 p-1 rounded-xl border border-slate-200 bg-slate-100/80 dark:border-slate-800 dark:bg-slate-900/80 self-start">
-          <span class="px-3 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400" data-i18n="filter.difficulty">难度</span>
-          <button data-diff="all" class="diff-btn px-3 py-1.5 rounded-lg text-xs font-medium transition">全部</button>
-          <button data-diff="easy" class="diff-btn px-3 py-1.5 rounded-lg text-xs font-medium transition">🟢 入门</button>
-          <button data-diff="medium" class="diff-btn px-3 py-1.5 rounded-lg text-xs font-medium transition">🟡 进阶</button>
-          <button data-diff="hard" class="diff-btn px-3 py-1.5 rounded-lg text-xs font-medium transition">🔴 高级</button>
+        <div class="inline-flex items-center gap-1 p-1 rounded-xl border border-slate-200 bg-slate-100/80 dark:border-slate-800 dark:bg-slate-900/80 self-start max-w-full overflow-x-auto">
+          <span class="px-3 shrink-0 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400" data-i18n="filter.difficulty">难度</span>
+          <button data-diff="all" class="diff-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium transition">全部</button>
+          <button data-diff="easy" class="diff-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium transition">🟢 入门</button>
+          <button data-diff="medium" class="diff-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium transition">🟡 进阶</button>
+          <button data-diff="hard" class="diff-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium transition">🔴 高级</button>
         </div>
         <button id="btnReset" class="hidden text-sm font-medium text-sky-600 dark:text-sky-400 hover:text-sky-500 self-start sm:self-auto" data-i18n="filter.reset">重置筛选</button>
       </div>
@@ -106,10 +114,11 @@
 
         <!-- Category chips -->
         <div id="chips" class="min-w-0 flex-1">
-          <div class="flex flex-wrap gap-1.5">
+          <div class="flex flex-nowrap gap-1.5 overflow-x-auto pb-0.5 scrollbar-none md:flex-wrap md:overflow-visible">
             <!-- Filled by JS -->
           </div>
         </div>
+      </div>
       </div>
     </div>
   </div>
@@ -131,12 +140,12 @@
 </footer>
 
 <!-- Prompt Modal -->
-<div id="promptModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm" role="dialog" aria-modal="true">
-  <div class="w-full max-w-3xl max-h-[85vh] flex flex-col bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden animate-[fadeIn_.15s_ease-out]">
+<div id="promptModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/60 backdrop-blur-sm" role="dialog" aria-modal="true">
+  <div class="w-full min-w-0 max-w-full sm:max-w-3xl max-h-[92dvh] sm:max-h-[85vh] flex flex-col bg-white dark:bg-slate-900 rounded-t-2xl sm:rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden animate-[fadeIn_.15s_ease-out]">
     <!-- Header -->
-    <div class="flex items-start justify-between gap-4 p-5 border-b border-slate-200 dark:border-slate-800">
+    <div class="flex items-start justify-between gap-4 p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800">
       <div class="min-w-0 flex-1">
-        <div id="modalTitle" class="text-lg font-bold leading-snug truncate"></div>
+        <div id="modalTitle" class="text-base sm:text-lg font-bold leading-snug truncate"></div>
         <div id="modalDesc" class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2 leading-relaxed"></div>
       </div>
       <button id="modalClose" type="button" class="shrink-0 p-2 -m-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 dark:hover:text-slate-200 dark:hover:bg-slate-800 transition" aria-label="Close">
@@ -144,21 +153,21 @@
       </button>
     </div>
     <!-- Prompt -->
-    <div class="relative flex-1 overflow-hidden">
+    <div class="relative flex-1 min-w-0 min-h-0 overflow-hidden">
       <button id="modalCopy" type="button" class="absolute top-3 right-3 z-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800/85 hover:bg-slate-700 text-white text-xs font-medium transition" aria-label="Copy Prompt">
         <svg class="ic-copy w-3.5 h-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
         <svg class="ic-check w-3.5 h-3.5 hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
         <span class="copy-label">Copy</span>
       </button>
-      <pre id="modalPrompt" class="h-full max-h-[calc(85vh-140px)] overflow-auto m-0 p-5 text-xs leading-relaxed bg-slate-950 text-slate-100 whitespace-pre-wrap break-words font-mono"></pre>
+      <pre id="modalPrompt" class="h-full min-w-0 overflow-auto m-0 p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:p-5 text-xs leading-relaxed bg-slate-950 text-slate-100 whitespace-pre-wrap break-words [overflow-wrap:anywhere] font-mono"></pre>
     </div>
   </div>
 </div>
 
 <!-- Install Guide Modal -->
-<div id="installModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm" role="dialog" aria-modal="true">
-  <div class="w-full max-w-lg bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
-    <div class="flex items-start justify-between gap-4 p-5 border-b border-slate-200 dark:border-slate-800">
+<div id="installModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/60 backdrop-blur-sm" role="dialog" aria-modal="true">
+  <div class="w-full min-w-0 max-w-full sm:max-w-lg max-h-[92dvh] overflow-y-auto bg-white dark:bg-slate-900 rounded-t-2xl sm:rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800">
+    <div class="flex items-start justify-between gap-4 p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800">
       <div class="flex items-center gap-3 min-w-0">
         <div class="w-10 h-10 shrink-0 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0"/></svg>
@@ -171,7 +180,7 @@
         <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
       </button>
     </div>
-    <div class="p-5 space-y-4 text-sm">
+    <div class="p-4 sm:p-5 space-y-4 text-sm">
       <p id="installDesc" class="text-slate-700 dark:text-slate-300 leading-relaxed"></p>
       <div class="relative">
         <button id="installCopy" type="button" class="absolute top-2 right-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800/85 hover:bg-slate-700 text-white text-xs font-medium transition">
@@ -179,13 +188,13 @@
           <svg class="ic-check w-3.5 h-3.5 hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
           <span class="ic-label"></span>
         </button>
-        <pre id="installPrompt" class="m-0 p-4 pr-24 text-sm leading-relaxed rounded-xl bg-slate-950 text-slate-100 whitespace-pre-wrap break-words font-mono overflow-x-auto"></pre>
+        <pre id="installPrompt" class="m-0 p-4 pr-20 sm:pr-24 text-xs sm:text-sm leading-relaxed rounded-xl bg-slate-950 text-slate-100 whitespace-pre-wrap break-words [overflow-wrap:anywhere] font-mono overflow-x-auto"></pre>
       </div>
       <p class="text-xs text-slate-500 dark:text-slate-400">
         <span class="inline-flex items-center gap-1"><svg class="w-3 h-3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg><a href="/" target="_blank" class="underline hover:text-sky-500" id="installHome"></a></span>
       </p>
     </div>
-    <div class="p-5 pt-0 space-y-2">
+    <div class="p-4 sm:p-5 pt-0 space-y-2 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:pb-5">
       <button id="installOpen" type="button" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800 transition"></button>
       <button id="installGotit" type="button" class="w-full px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-sm font-medium transition">OK</button>
     </div>
@@ -198,7 +207,7 @@ const STR = {
   zh: {
     title: '案例集',
     hero: { title: 'Showcase 案例集', subtitle: '从日常浏览到集群爬取,从简单点击到 Agent 自主调研——每个案例都附带可直接运行的 Prompt。' },
-    filter: { difficulty: '难度', reset: '重置筛选' },
+    filter: { difficulty: '难度', reset: '重置筛选', label: '筛选' },
     searchPlaceholder: '搜索案例标题、描述或技术栈…',
     chips: { all: '全部分类' },
     diffAll: '全部', diffEasy: '🟢 入门', diffMedium: '🟡 进阶', diffHard: '🔴 高级',
@@ -218,7 +227,7 @@ const STR = {
   en: {
     title: 'Showcase',
     hero: { title: 'Showcase Cases', subtitle: 'From daily browsing to swarm crawling, from simple clicks to autonomous agent research — every case ships with a runnable prompt.' },
-    filter: { difficulty: 'Difficulty', reset: 'Reset' },
+    filter: { difficulty: 'Difficulty', reset: 'Reset', label: 'Filters' },
     searchPlaceholder: 'Search case title, description or stack…',
     chips: { all: 'All categories' },
     diffAll: 'All', diffEasy: '🟢 Easy', diffMedium: '🟡 Medium', diffHard: '🔴 Hard',
@@ -295,6 +304,12 @@ function bindTopBar() {
     applyTheme();
   });
 
+  // Mobile: expand/collapse the filter panel
+  document.getElementById('filterToggle').addEventListener('click', () => {
+    const expanded = document.getElementById('filterToggle').getAttribute('aria-expanded') === 'true';
+    setFilterOpen(!expanded);
+  });
+
   document.querySelectorAll('.diff-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       DIFF_FILTER = btn.dataset.diff;
@@ -308,6 +323,7 @@ function bindTopBar() {
     SEARCH = '';
     document.getElementById('searchInput').value = '';
     render();
+    if (isMobile()) setFilterOpen(false);
   });
 
   document.getElementById('searchInput').addEventListener('input', (e) => {
@@ -354,6 +370,7 @@ function onData(data) {
 /* ===== Render ===== */
 function render() {
   updateTopBarLabels();
+  updateFilterSummary();
   // Hero stats
   const totalCats = DATA.categories.length;
   const totalCases = DATA.categories.reduce((a, c) => a + c.examples.length, 0);
@@ -422,6 +439,32 @@ function updateTopBarLabels() {
   document.getElementById('searchInput').placeholder = STR[LANG].searchPlaceholder;
 }
 
+function isMobile() {
+  return window.matchMedia('(max-width: 767px)').matches;
+}
+
+function setFilterOpen(open) {
+  const panel = document.getElementById('filterPanel');
+  const btn = document.getElementById('filterToggle');
+  panel.classList.toggle('hidden', !open);
+  btn.setAttribute('aria-expanded', String(open));
+  btn.querySelector('.chev').classList.toggle('rotate-180', open);
+}
+
+function updateFilterSummary() {
+  const el = document.getElementById('filterSummary');
+  if (!el) return;
+  if (!DATA) {
+    el.textContent = STR[LANG].filter.label;
+    return;
+  }
+  const catLabel = ACTIVE_CAT
+    ? (DATA.categories.find(c => c.id === ACTIVE_CAT)?.nav[LANG] || '')
+    : STR[LANG].chips.all;
+  const diffKey = 'diff' + (DIFF_FILTER === 'all' ? 'All' : DIFF_FILTER[0].toUpperCase() + DIFF_FILTER.slice(1));
+  el.textContent = `${catLabel} · ${STR[LANG][diffKey] || ''}`;
+}
+
 function renderChips() {
   const chipWrap = document.querySelector('#chips > div');
   // All button
@@ -456,6 +499,7 @@ function renderChips() {
     btn.addEventListener('click', () => {
       ACTIVE_CAT = btn.dataset.cat || null;
       render();
+      if (isMobile()) setFilterOpen(false);
       if (ACTIVE_CAT) {
         location.hash = ACTIVE_CAT;
         setTimeout(() => document.getElementById(ACTIVE_CAT)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
@@ -470,7 +514,7 @@ function renderChips() {
 function renderSection(cat, filtered) {
   const catCount = filtered.length;
   const catTotal = cat.examples.length;
-  return `<section id="${cat.id}" class="scroll-mt-48">
+  return `<section id="${cat.id}" class="scroll-mt-28 md:scroll-mt-48">
     <div class="mb-6 sm:mb-8">
       <div class="flex items-center gap-3 mb-2">
         <span class="text-2xl" aria-hidden="true">${cat.icon}</span>
@@ -494,11 +538,11 @@ function renderSection(cat, filtered) {
 function renderCard(ex) {
   const meta = DIFFICULTY_META[ex.difficulty];
   const diffLabel = STR[LANG].difficulty[ex.difficulty];
-  return `<div class="group rounded-2xl border border-slate-200 bg-white/70 p-5 transition hover:-translate-y-0.5 hover:border-sky-500/40 hover:shadow-lg hover:shadow-slate-200/50 dark:border-slate-800 dark:bg-slate-900/70 dark:hover:shadow-none">
+  return `<div class="group min-w-0 rounded-2xl border border-slate-200 bg-white/70 p-5 transition hover:-translate-y-0.5 hover:border-sky-500/40 hover:shadow-lg hover:shadow-slate-200/50 dark:border-slate-800 dark:bg-slate-900/70 dark:hover:shadow-none">
     <div class="flex items-start justify-between gap-3 mb-3">
       <div class="flex items-center gap-2 min-w-0">
         <span class="text-xl shrink-0" aria-hidden="true">${ex.emoji}</span>
-        <h4 class="font-semibold text-sm leading-snug truncate">${ex.title[LANG]}</h4>
+        <h4 class="min-w-0 font-semibold text-sm leading-snug truncate">${ex.title[LANG]}</h4>
       </div>
       <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[10px] font-medium shrink-0 ${meta.color}">
         <span>${ex.difficulty === 'easy' ? '🟢' : ex.difficulty === 'medium' ? '🟡' : '🔴'}</span>
@@ -620,7 +664,7 @@ function showToast(msg) {
   if (!toast) {
     toast = document.createElement('div');
     toast.id = 'runToast';
-    toast.className = 'fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm shadow-xl border border-slate-700';
+    toast.className = 'fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] max-w-[calc(100vw-2rem)] px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm text-center shadow-xl border border-slate-700';
     document.body.appendChild(toast);
   }
   toast.textContent = msg;
