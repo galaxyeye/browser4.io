@@ -155,6 +155,48 @@
   </div>
 </div>
 
+<!-- Install Guide Modal -->
+<div id="installModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm" role="dialog" aria-modal="true">
+  <div class="w-full max-w-lg bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+    <div class="flex items-start justify-between gap-4 p-5 border-b border-slate-200 dark:border-slate-800">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 shrink-0 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0"/></svg>
+        </div>
+        <div>
+          <div id="installTitle" class="font-bold leading-snug"></div>
+          <div id="installDesc" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5"></div>
+        </div>
+      </div>
+      <button id="installClose" type="button" class="shrink-0 p-2 -m-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 dark:hover:text-slate-200 dark:hover:bg-slate-800 transition" aria-label="Close">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div class="p-5 space-y-4 text-sm">
+      <div class="space-y-2">
+        <div id="installStep1" class="font-medium"></div>
+        <div class="bg-slate-950 text-slate-100 rounded-lg p-3 font-mono text-xs overflow-x-auto"><code id="installStep1a"></code></div>
+        <div class="text-xs text-slate-500 dark:text-slate-400" id="installStep1b"></div>
+        <div class="bg-slate-950 text-slate-100 rounded-lg p-3 font-mono text-xs overflow-x-auto"><code id="installStep1c"></code></div>
+      </div>
+      <div class="space-y-2">
+        <div id="installStep2" class="font-medium"></div>
+        <div class="bg-slate-950 text-slate-100 rounded-lg p-3 font-mono text-xs overflow-x-auto"><code>python -m browser4</code></div>
+      </div>
+      <div class="space-y-1.5">
+        <p id="installStep3" class="text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+        <p id="installStep4" class="text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">
+          <span class="inline-flex items-center gap-1"><svg class="w-3 h-3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg><a href="/" target="_blank" class="underline hover:text-sky-500" id="installHome"></a></span>
+        </p>
+      </div>
+    </div>
+    <div class="p-5 pt-0">
+      <button id="installGotit" type="button" class="w-full px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-sm font-medium transition">OK</button>
+    </div>
+  </div>
+</div>
+
 <script>
 /* ===== i18n strings ===== */
 const STR = {
@@ -166,8 +208,19 @@ const STR = {
     chips: { all: '全部分类' },
     diffAll: '全部', diffEasy: '🟢 入门', diffMedium: '🟡 进阶', diffHard: '🔴 高级',
     difficulty: { easy: '入门', medium: '进阶', hard: '高级' },
-    card: { stack: '技术栈', showPrompt: '查看 Prompt', hidePrompt: '收起 Prompt', copy: '复制 Prompt', copied: '已复制' },
+    card: { stack: '技术栈', showPrompt: '查看 Prompt', hidePrompt: '收起 Prompt', copy: '复制 Prompt', copied: '已复制', run: '立即访问', runTip: '已复制 Prompt，粘贴到 Web UI 运行' },
     empty: '没有找到匹配的案例',
+    install: {
+      title: 'Browser4 本地服务未启动',
+      desc: '检测到你的电脑上 Browser4 后端还没在运行。请按以下步骤启动：',
+      step1: '安装 browser4-cli（任选其一）：',
+      step1a: 'pip install browser4-cli',
+      step1b: '或：pip install browser4-agent[full]',
+      step2: '启动后端服务（包含 Web UI）：',
+      step3: '服务启动后，浏览器打开 http://localhost:18182/agent.html',
+      step4: '把刚才复制的 Prompt 粘贴到输入框，回车运行即可。',
+      openHome: '查看完整安装指南',
+    }
   },
   en: {
     title: 'Showcase',
@@ -177,8 +230,19 @@ const STR = {
     chips: { all: 'All categories' },
     diffAll: 'All', diffEasy: '🟢 Easy', diffMedium: '🟡 Medium', diffHard: '🔴 Hard',
     difficulty: { easy: 'Easy', medium: 'Medium', hard: 'Hard' },
-    card: { stack: 'Stack', showPrompt: 'Show Prompt', hidePrompt: 'Hide Prompt', copy: 'Copy Prompt', copied: 'Copied' },
+    card: { stack: 'Stack', showPrompt: 'Show Prompt', hidePrompt: 'Hide Prompt', copy: 'Copy Prompt', copied: 'Copied', run: 'Run Now', runTip: 'Prompt copied. Paste into the Web UI to run' },
     empty: 'No cases match your filters',
+    install: {
+      title: 'Browser4 local service is not running',
+      desc: "We couldn't reach your local Browser4 backend. Start it with these steps:",
+      step1: 'Install browser4-cli (one of):',
+      step1a: 'pip install browser4-cli',
+      step1b: 'or: pip install browser4-agent[full]',
+      step2: 'Start the backend (includes the Web UI):',
+      step3: 'Once running, open http://localhost:18182/agent.html in your browser',
+      step4: 'Paste the copied Prompt into the input box and press Enter.',
+      openHome: 'Full installation guide',
+    }
   }
 };
 
@@ -454,10 +518,16 @@ function renderCard(ex) {
     <div class="text-[10px] text-slate-500 dark:text-slate-500 font-medium mb-3">
       <span class="opacity-70">${STR[LANG].card.stack}:</span> ${ex.tech[LANG]}
     </div>
-    <button type="button" class="prompt-btn inline-flex items-center gap-1 text-xs font-medium text-sky-600 dark:text-sky-400 hover:text-sky-500" aria-label="${STR[LANG].card.showPrompt}">
-      <svg class="w-3.5 h-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-      <span>${STR[LANG].card.showPrompt}</span>
-    </button>
+    <div class="flex items-center gap-2">
+      <button type="button" class="prompt-btn inline-flex items-center gap-1 text-xs font-medium text-sky-600 dark:text-sky-400 hover:text-sky-500" aria-label="${STR[LANG].card.showPrompt}">
+        <svg class="w-3.5 h-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        <span>${STR[LANG].card.showPrompt}</span>
+      </button>
+      <button type="button" class="run-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-sky-600 hover:bg-sky-500 text-white transition shadow-sm" aria-label="${STR[LANG].card.run}">
+        <svg class="w-3.5 h-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+        <span>${STR[LANG].card.run}</span>
+      </button>
+    </div>
     <!-- Hidden prompt source for modal -->
     <pre class="prompt-src hidden">${escapeHtml(ex.prompt[LANG])}</pre>
   </div>`;
@@ -479,6 +549,76 @@ function bindCards() {
       });
     });
   });
+
+  // Run button — check local Browser4 service
+  document.querySelectorAll('.run-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const card = btn.closest('.group');
+      if (!card) return;
+      const promptEl = card.querySelector('.prompt-src');
+      const prompt = promptEl ? promptEl.textContent : '';
+      if (!prompt) return;
+      btn.disabled = true;
+      btn.classList.add('opacity-60', 'cursor-wait');
+      const reachable = await checkLocalService();
+      if (reachable) {
+        await copyToClipboard(prompt);
+        // Open Browser4 Web UI in a new tab
+        window.open('http://localhost:18182/agent.html', '_blank');
+        // Toast "已复制 Prompt，粘贴到 Web UI 运行"
+        showToast(STR[LANG].card.runTip);
+      } else {
+        // Copy prompt too, so user can paste after installing
+        await copyToClipboard(prompt);
+        openInstallModal();
+      }
+      btn.disabled = false;
+      btn.classList.remove('opacity-60', 'cursor-wait');
+    });
+  });
+}
+
+/* ===== Local service probe ===== */
+let _serviceCache = null;
+async function checkLocalService() {
+  if (_serviceCache !== null) return _serviceCache;
+  try {
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), 1500);
+    const res = await fetch('http://localhost:18182/', {
+      method: 'HEAD',
+      mode: 'no-cors',
+      signal: ctrl.signal,
+    });
+    clearTimeout(t);
+    // no-cors → res.type === 'opaque', which means the server *is* there.
+    // Any response (even error) from localhost means the backend is up.
+    _serviceCache = true;
+  } catch (e) {
+    _serviceCache = false;
+  }
+  return _serviceCache;
+}
+async function copyToClipboard(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch { /* clipboard may be blocked */ }
+}
+
+/* ===== Toast ===== */
+let _toastTimer = null;
+function showToast(msg) {
+  let toast = document.getElementById('runToast');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.id = 'runToast';
+    toast.className = 'fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm shadow-xl border border-slate-700';
+    document.body.appendChild(toast);
+  }
+  toast.textContent = msg;
+  toast.classList.remove('opacity-0');
+  clearTimeout(_toastTimer);
+  _toastTimer = setTimeout(() => toast.classList.add('opacity-0'), 3500);
 }
 
 /* ===== Prompt Modal ===== */
@@ -523,6 +663,31 @@ document.getElementById('modalCopy').addEventListener('click', async () => {
     }, 2000);
   } catch { /* ignore */ }
 });
+
+/* ===== Install Modal ===== */
+const installModal = document.getElementById('installModal');
+function openInstallModal() {
+  const s = STR[LANG].install;
+  document.getElementById('installTitle').textContent = s.title;
+  document.getElementById('installDesc').textContent = s.desc;
+  document.getElementById('installStep1').textContent = s.step1;
+  document.getElementById('installStep1a').textContent = s.step1a;
+  document.getElementById('installStep1b').textContent = s.step1b;
+  document.getElementById('installStep1c').textContent = s.step1c;
+  document.getElementById('installStep2').textContent = s.step2;
+  document.getElementById('installStep3').textContent = s.step3;
+  document.getElementById('installStep4').textContent = s.step4;
+  document.getElementById('installHome').textContent = s.openHome;
+  installModal.classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+}
+function closeInstallModal() {
+  installModal.classList.add('hidden');
+  document.body.style.overflow = '';
+}
+installModal.addEventListener('click', (e) => { if (e.target === installModal) closeInstallModal(); });
+document.getElementById('installClose').addEventListener('click', closeInstallModal);
+document.getElementById('installGotit').addEventListener('click', closeInstallModal);
 
 function escapeHtml(s) {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
