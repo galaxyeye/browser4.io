@@ -360,6 +360,4 @@ irm https://browser4.oss-cn-beijing.aliyuncs.com/scripts/install-browser4-cli.ps
 curl -fsSL https://browser4.oss-cn-beijing.aliyuncs.com/scripts/install-browser4-cli.sh | bash  # Linux/macOS
 ```
 
-The bootstrap scripts install both the CLI and Browser4 backend. `install` / `upgrade` accept `--tag` and `--force`; pass `--skip-backend` (`-SkipBackend` in PowerShell) for CLI-only install.
-
-Prerequisites: **Java 25+** and **Git**. From a checkout use `./b4w.sh` / `./b4w.ps1` (wrapper scripts); first run does the Maven bundle build + backend start; `-Rebuild` forces a rebuild after Kotlin changes. Full install + build docs: [AGENTS.md](../../AGENTS.md), [build-from-source.md](../../docs/build-from-source.md).
+Web UI: http://localhost:18182/
