@@ -42,23 +42,23 @@ export default function WebConsole() {
     };
 
     return (
-        <section id="web-console" className="relative overflow-hidden py-24 bg-white text-slate-900 dark:bg-slate-900 dark:text-white">
+        <section id="web-console" className="relative overflow-hidden py-16 sm:py-24 bg-white text-slate-900 dark:bg-slate-900 dark:text-white">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_85%_10%,rgba(14,165,233,0.10),transparent_55%)] dark:bg-[radial-gradient(circle_at_85%_10%,rgba(14,165,233,0.08),transparent_55%)]" />
 
-            <div className="relative max-w-7xl mx-auto px-6">
-                <div className="text-center mb-16">
+            <div className="relative max-w-7xl mx-auto px-4 sm:px-6">
+                <div className="text-center mb-10 sm:mb-16">
                     <div className="inline-flex items-center gap-2 px-4 py-2 bg-sky-100 border border-sky-200 rounded-full mb-4 text-sky-600 dark:bg-sky-500/10 dark:border-sky-500/20 dark:text-sky-300">
                         <MonitorSmartphone className="w-4 h-4" />
                         <span className="text-sm font-medium">{t('webConsole.badge')}</span>
                     </div>
-                    <h2 className="text-4xl md:text-5xl font-bold">{t('webConsole.title')}</h2>
-                    <p className="mt-4 text-xl text-slate-600 dark:text-slate-400 max-w-3xl mx-auto">
+                    <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold">{t('webConsole.title')}</h2>
+                    <p className="mt-4 text-base sm:text-xl text-slate-600 dark:text-slate-400 max-w-3xl mx-auto">
                         {t('webConsole.subtitle')}
                     </p>
                 </div>
 
-                <div className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr]">
-                    <article className="bg-gradient-to-br from-white/90 to-slate-100/90 dark:from-slate-900/70 dark:to-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-3xl p-8">
+                <div className="grid grid-cols-1 gap-5 sm:gap-8 lg:grid-cols-[0.95fr_1.05fr]">
+                    <article className="bg-gradient-to-br from-white/90 to-slate-100/90 dark:from-slate-900/70 dark:to-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-8">
                         <p className="text-sm text-slate-500 uppercase tracking-[0.3em] mb-3">{t('webConsole.quickstart.label')}</p>
 
                         <ol className="space-y-3 mb-6">
@@ -95,11 +95,11 @@ export default function WebConsole() {
                         <p className="mt-4 text-sm text-slate-500 leading-relaxed">{t('webConsole.quickstart.note')}</p>
                     </article>
 
-                    <div className="grid gap-4 sm:grid-cols-2">
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
                         {areas.map((area) => (
                             <article
                                 key={area.key}
-                                className="bg-white/85 border border-slate-200 rounded-2xl p-5 transition hover:-translate-y-0.5 hover:border-sky-500/40 dark:bg-slate-900/50 dark:border-slate-800"
+                                className="bg-white/85 border border-slate-200 rounded-2xl p-4 sm:p-5 transition hover:-translate-y-0.5 hover:border-sky-500/40 dark:bg-slate-900/50 dark:border-slate-800"
                             >
                                 <div className="inline-flex p-2.5 rounded-xl bg-sky-100 text-sky-600 mb-3 dark:bg-sky-500/10 dark:text-sky-300">
                                     <area.icon className="w-5 h-5" />
@@ -113,8 +113,8 @@ export default function WebConsole() {
                     </div>
                 </div>
 
-                <div className="mt-8 grid gap-6 md:grid-cols-2">
-                    <article className={`rounded-2xl border p-6 ${
+                <div className="mt-5 sm:mt-8 grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2">
+                    <article className={`rounded-2xl border p-5 sm:p-6 ${
                         isDark ? 'border-slate-800 bg-slate-950/50' : 'border-slate-200 bg-slate-50'
                     }`}>
                         <h3 className="text-lg font-semibold mb-2">{t('webConsole.notes.session.title')}</h3>
@@ -122,7 +122,7 @@ export default function WebConsole() {
                             {t('webConsole.notes.session.description')}
                         </p>
                     </article>
-                    <article className={`rounded-2xl border p-6 ${
+                    <article className={`rounded-2xl border p-5 sm:p-6 ${
                         isDark ? 'border-amber-500/20 bg-amber-500/5' : 'border-amber-200 bg-amber-50/60'
                     }`}>
                         <h3 className="text-lg font-semibold mb-2">{t('webConsole.notes.unattended.title')}</h3>

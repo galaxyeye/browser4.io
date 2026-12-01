@@ -44,9 +44,9 @@ function InstallMethodRow({
                     ) : null}
                 </div>
             ) : null}
-            <div className="flex items-center gap-2 group">
+            <div className="flex items-center gap-2 group min-w-0">
                 <code className={clsx(
-                    'flex-1 font-mono text-sm rounded-lg px-4 py-2 select-all',
+                    'flex-1 min-w-0 font-mono text-xs sm:text-sm rounded-lg px-3 sm:px-4 py-2 select-all whitespace-pre-wrap break-all',
                     isDark
                         ? 'bg-slate-950 text-slate-200 border'
                         : 'bg-slate-900 text-slate-100 border',
@@ -60,7 +60,7 @@ function InstallMethodRow({
                 <button
                     onClick={() => handleCopy(method.command, method.key)}
                     className={clsx(
-                        'shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border text-xs transition-all',
+                        'shrink-0 inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-lg border text-xs transition-all',
                         isDark
                             ? 'border-slate-700 text-slate-400 hover:border-slate-500 hover:text-white'
                             : 'border-slate-200 text-slate-500 hover:border-slate-400 hover:text-slate-700'
@@ -72,7 +72,7 @@ function InstallMethodRow({
                     ) : (
                         <Copy className="w-3.5 h-3.5" />
                     )}
-                    <span>{copiedKey === method.key ? t('hero.install.copied') : t('hero.install.copyButton')}</span>
+                    <span className="hidden sm:inline">{copiedKey === method.key ? t('hero.install.copied') : t('hero.install.copyButton')}</span>
                 </button>
             </div>
         </div>
@@ -152,7 +152,7 @@ export default function Hero() {
             <div className="absolute inset-0 bg-gradient-to-br from-white via-slate-50 to-white dark:from-slate-900 dark:via-slate-950 dark:to-slate-900" />
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_120%,rgba(56,189,248,0.18),transparent_55%)] dark:bg-[radial-gradient(circle_at_50%_120%,rgba(56,189,248,0.1),transparent_50%)]" />
 
-            <div className="relative max-w-5xl mx-auto px-6 py-28 text-center">
+            <div className="relative max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-24 lg:py-28 text-center">
                 <div className="inline-flex items-center justify-center gap-2 px-5 py-2 bg-sky-500/10 border border-sky-500/20 text-sky-600 dark:text-sky-400 rounded-full mb-8">
                     <Bot className="w-4 h-4" />
                     <span className="text-sm font-medium">{t('hero.badge')}</span>
@@ -178,10 +178,10 @@ export default function Hero() {
                     {t('hero.subtitle').split('{{adjective}}').slice(1).join('')}
                 </p>
 
-                <div className="flex flex-wrap justify-center items-center gap-4 mb-14">
+                <div className="flex flex-wrap justify-center items-center gap-3 sm:gap-4 mb-10 sm:mb-14">
                     <a
                         href="#code-examples"
-                        className="px-10 py-4 bg-sky-500 hover:bg-sky-400 text-white rounded-xl font-semibold transition-all transform hover:scale-[1.03] shadow-lg shadow-sky-500/30"
+                        className="px-6 py-3 sm:px-10 sm:py-4 bg-sky-500 hover:bg-sky-400 text-white rounded-xl font-semibold transition-all transform hover:scale-[1.03] shadow-lg shadow-sky-500/30"
                     >
                         {t('hero.getStarted')}
                     </a>
@@ -190,7 +190,7 @@ export default function Hero() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={t('nav.starOnGitHub')}
-                        className="inline-flex items-center gap-2.5 px-8 py-4 border border-slate-200 dark:border-slate-700/80 text-slate-700 dark:text-white/80 rounded-xl font-semibold transition-all hover:border-slate-400 dark:hover:border-slate-500/80"
+                        className="inline-flex items-center gap-2.5 px-5 py-3 sm:px-8 sm:py-4 border border-slate-200 dark:border-slate-700/80 text-slate-700 dark:text-white/80 rounded-xl font-semibold transition-all hover:border-slate-400 dark:hover:border-slate-500/80"
                     >
                         <Github className="w-5 h-5" aria-hidden="true" />
                         <GitHubStars alt={t('nav.starOnGitHub')} />
@@ -198,7 +198,7 @@ export default function Hero() {
                 </div>
 
                 {/* Installation Guide */}
-                <div className="mb-14 max-w-2xl mx-auto">
+                <div className="mb-10 sm:mb-14 max-w-2xl mx-auto">
                     <div className={clsx(
                         'relative overflow-hidden rounded-2xl border shadow-lg',
                         isDark
@@ -211,7 +211,7 @@ export default function Hero() {
                                 {t('hero.install.label')}
                             </span>
                         </div>
-                        <div className="p-5 space-y-2">
+                        <div className="p-4 sm:p-5 space-y-2">
                             {installMethods
                                 .filter((m) => m.recommended)
                                 .map((method) => (

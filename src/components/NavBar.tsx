@@ -28,9 +28,10 @@ export default function NavBar() {
         <header className={`sticky top-0 z-50 border-b backdrop-blur-xl ${
             isDark ? 'border-white/5 bg-slate-950/80 text-white' : 'border-slate-200 bg-white/80 text-slate-900'
         }`}>
-            <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-                <a href="#hero" className="font-semibold text-xl tracking-tight">
-                    Browser4
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
+                <a href="#hero" className="inline-flex items-center gap-2.5 font-semibold text-xl tracking-tight">
+                    <img src="/b4-icon.png" alt="" className="w-8 h-8 rounded-lg" />
+                    <span>Browser4</span>
                 </a>
                 <nav className={`hidden md:flex items-center gap-8 text-sm ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
                     {navLinks.map((link) => (
@@ -81,7 +82,11 @@ export default function NavBar() {
                 <button
                     type="button"
                     onClick={toggle}
-                    className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-slate-700/70 text-white"
+                    className={`md:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border transition ${
+                        isDark
+                            ? 'border-slate-700/70 text-white hover:bg-slate-800'
+                            : 'border-slate-200 text-slate-700 hover:bg-slate-100'
+                    }`}
                     aria-label="Toggle navigation"
                     aria-expanded={open}
                 >
@@ -110,7 +115,9 @@ export default function NavBar() {
                         rel="noopener noreferrer"
                         onClick={handleNavClick}
                         aria-label={t('nav.starOnGitHub')}
-                        className="inline-flex items-center gap-2 py-1 text-slate-300"
+                        className={`inline-flex items-center gap-2 py-1 ${
+                            isDark ? 'text-slate-300' : 'text-slate-600'
+                        }`}
                     >
                         <Github className="w-4 h-4" aria-hidden="true" />
                         <GitHubStars alt={t('nav.starOnGitHub')} />

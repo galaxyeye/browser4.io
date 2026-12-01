@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { BrainCircuit, Workflow, Database, Shield } from 'lucide-react';
+import { BrainCircuit, Workflow, Database, Shield, Terminal, ChevronDown } from 'lucide-react';
 import { useTheme } from '../theme/ThemeProvider';
 import { useTranslation } from 'react-i18next';
 import { Highlight, type Language, themes } from 'prism-react-renderer';
@@ -200,22 +200,22 @@ export default function Capabilities() {
     };
 
     return (
-        <section id="capabilities" className="relative py-24 bg-gradient-to-b from-white via-slate-50 to-slate-100 text-slate-900 dark:from-slate-950 dark:via-slate-950/80 dark:to-slate-900 dark:text-white">
+        <section id="capabilities" className="relative py-16 sm:py-24 bg-gradient-to-b from-white via-slate-50 to-slate-100 text-slate-900 dark:from-slate-950 dark:via-slate-950/80 dark:to-slate-900 dark:text-white">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_20%,rgba(129,140,248,0.15),transparent_60%)] dark:bg-[radial-gradient(circle_at_15%_20%,rgba(129,140,248,0.08),transparent_55%)]" />
 
-            <div className="relative max-w-7xl mx-auto px-6">
-                <div className="text-center mb-16">
+            <div className="relative max-w-7xl mx-auto px-4 sm:px-6">
+                <div className="text-center mb-10 sm:mb-16">
                     <p className="text-sm tracking-[0.5em] text-slate-400 dark:text-slate-500 uppercase mb-4">browser4 stack</p>
-                    <h2 className="text-4xl md:text-5xl font-bold mb-4">
+                    <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-3 sm:mb-4">
                         {t('capabilities.sectionTitle')}
                     </h2>
-                    <p className="text-xl text-slate-600 dark:text-slate-400">
+                    <p className="text-base sm:text-xl text-slate-600 dark:text-slate-400">
                         {t('capabilities.sectionSubtitle')}
                     </p>
                 </div>
 
-                <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr]">
-                    <div className="space-y-6">
+                <div className="grid grid-cols-1 gap-6 sm:gap-10 lg:grid-cols-[1.2fr_0.8fr]">
+                    <div className="space-y-4 sm:space-y-6 min-w-0">
                         {pillars.map((pillar, index) => {
                             const accent = accentStyles[pillar.accent];
                             const isActive = index === activeIndex;
@@ -225,23 +225,23 @@ export default function Capabilities() {
                                     onMouseEnter={() => setActiveIndex(index)}
                                     onFocus={() => setActiveIndex(index)}
                                     tabIndex={0}
-                                    className={`relative overflow-hidden rounded-3xl border bg-white/80 dark:bg-slate-900/60 p-8 lg:p-10 transition ${
+                                    className={`relative overflow-hidden rounded-3xl border bg-white/80 dark:bg-slate-900/60 p-5 sm:p-8 lg:p-10 transition ${
                                         isActive ? `${accent.ring} dark:${accent.ring}` : 'border-slate-200 dark:border-slate-800'
                                     }`}
                                 >
                                     <div className={`absolute inset-y-4 left-4 w-1 rounded-full bg-gradient-to-b ${accent.accentBar}`} />
-                                    <div className="relative grid gap-8 lg:grid-cols-[1fr_220px]">
-                                        <div>
-                                            <div className="flex items-center gap-3 mb-6">
+                                    <div className="relative grid grid-cols-1 gap-5 sm:gap-8 lg:grid-cols-[1fr_220px] min-w-0">
+                                        <div className="min-w-0">
+                                            <div className="flex items-center gap-3 mb-4 sm:mb-6">
                                                 <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold ${accent.badge}`}>
                                                     <pillar.icon className={`w-4 h-4 ${accent.icon}`} />
                                                     <span>{pillar.tag}</span>
                                                 </div>
-                                                <span className="text-slate-500 text-sm">{pillar.accent.toUpperCase()}</span>
+                                                <span className="text-slate-500 text-sm hidden sm:inline">{pillar.accent.toUpperCase()}</span>
                                             </div>
-                                            <h3 className="text-3xl font-bold mb-4">{pillar.title}</h3>
-                                            <p className="text-slate-600 dark:text-slate-400 mb-6 leading-relaxed">{pillar.summary}</p>
-                                            <div className="grid gap-3 sm:grid-cols-2">
+                                            <h3 className="text-2xl sm:text-3xl font-bold mb-3 sm:mb-4">{pillar.title}</h3>
+                                            <p className="text-slate-600 dark:text-slate-400 mb-4 sm:mb-6 leading-relaxed">{pillar.summary}</p>
+                                            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3">
                                                 {pillar.bullets.map((bullet) => (
                                                     <div key={bullet} className="flex items-center gap-3 text-slate-700 dark:text-slate-300">
                                                         <span className="w-1.5 h-8 rounded-full bg-slate-200 dark:bg-slate-800" />
@@ -251,24 +251,39 @@ export default function Capabilities() {
                                             </div>
                                         </div>
 
-                                        <div className="bg-white/90 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 flex flex-col justify-between">
+                                        <div className="bg-white/90 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6 flex flex-col justify-between min-w-0">
                                             <div>
                                                 <p className="text-sm text-slate-500 mb-2">{pillar.tag}</p>
-                                                <p className="text-5xl font-bold text-slate-900 dark:text-white">{pillar.stat}</p>
+                                                <p className="text-4xl sm:text-5xl font-bold text-slate-900 dark:text-white">{pillar.stat}</p>
                                                 <p className="text-sm text-slate-500">{pillar.statLabel}</p>
                                             </div>
-                                            <div className={`mt-6 rounded-xl border ${accent.statBorder} bg-gradient-to-br ${accent.glow} to-transparent p-4`}
+                                            <div className={`mt-4 sm:mt-6 rounded-xl border ${accent.statBorder} bg-gradient-to-br ${accent.glow} to-transparent p-4`}
                                             >
                                                 <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">{pillar.footnote}</p>
                                             </div>
                                         </div>
                                     </div>
+
+                                    {pillar.codeSamples[0] && (
+                                        <details className="group lg:hidden mt-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-950/60 overflow-hidden">
+                                            <summary className="flex items-center justify-between gap-2 px-4 py-3 cursor-pointer list-none text-sm font-medium text-slate-600 dark:text-slate-300 [&::-webkit-details-marker]:hidden">
+                                                <span className="inline-flex items-center gap-2">
+                                                    <Terminal className="w-4 h-4" />
+                                                    {pillar.codeSamples[0].label}
+                                                </span>
+                                                <ChevronDown className="w-4 h-4 transition-transform group-open:rotate-180" />
+                                            </summary>
+                                            <pre className="border-t border-slate-200 dark:border-slate-800 bg-slate-950 text-slate-100 text-xs leading-relaxed font-mono p-4 overflow-x-auto whitespace-pre">
+{pillar.codeSamples[0].code.trim()}
+                                            </pre>
+                                        </details>
+                                    )}
                                 </article>
                             );
                         })}
                     </div>
 
-                    <aside className="bg-white/85 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 lg:p-6 h-full flex flex-col gap-3 lg:sticky lg:top-24 lg:max-h-[85vh] lg:min-h-[65vh] lg:overflow-hidden">
+                    <aside className="hidden lg:flex bg-white/85 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 lg:p-6 h-full flex-col gap-3 lg:sticky lg:top-24 lg:max-h-[85vh] lg:min-h-[65vh] lg:overflow-hidden min-w-0">
                         <div className="flex items-center justify-between mb-4">
                             <div>
                                 <p className="text-sm text-slate-500">{active.tag}</p>

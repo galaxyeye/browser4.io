@@ -299,26 +299,26 @@ browser4-cli swarm result scrape-task-4`,
     };
 
     return (
-        <section id="code-examples" className="relative py-24 bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-white">
+        <section id="code-examples" className="relative py-16 sm:py-24 bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-white">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(56,189,248,0.08),transparent_50%)] dark:bg-[radial-gradient(circle_at_50%_0%,rgba(56,189,248,0.05),transparent_50%)]" />
 
-            <div className="relative max-w-7xl mx-auto px-6">
-                <div className="text-center mb-16">
+            <div className="relative max-w-7xl mx-auto px-4 sm:px-6">
+                <div className="text-center mb-10 sm:mb-16">
                     <div className="inline-flex items-center gap-2 px-4 py-2 bg-sky-100 border border-sky-200 rounded-full mb-6 text-sky-600 dark:bg-sky-500/10 dark:border-sky-500/20 dark:text-sky-300">
                         <Terminal className="w-4 h-4" />
                         <span className="text-sm font-medium">{t('codeExamples.badge')}</span>
                     </div>
-                    <h2 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-4">
+                    <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-4">
                         {t('codeExamples.title')}
                     </h2>
-                    <p className="text-xl text-slate-600 dark:text-slate-400">
+                    <p className="text-base sm:text-xl text-slate-600 dark:text-slate-400">
                         {t('codeExamples.subtitle')}
                     </p>
                 </div>
 
                 <div className="space-y-12">
                     {/* 4 CLI Code Example Cards */}
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-8">
                         {examples.map((example, index) => (
                             <article
                                 key={index}
@@ -326,19 +326,19 @@ browser4-cli swarm result scrape-task-4`,
                             >
                                 <div className={clsx('absolute inset-0 bg-gradient-to-br opacity-0 transition-opacity group-hover:opacity-100', accentMap[example.color as keyof typeof accentMap][isDark ? 'dark' : 'light'])} />
                                 <div className="relative flex flex-col h-full">
-                                    <header className="flex items-center justify-between px-6 py-5 border-b border-slate-200 dark:border-slate-800">
-                                        <div>
+                                    <header className="flex items-center justify-between px-4 py-4 sm:px-6 sm:py-5 border-b border-slate-200 dark:border-slate-800">
+                                        <div className="min-w-0">
                                             <p className="text-sm text-slate-600 dark:text-slate-400">{example.title}</p>
-                                            <p className="text-lg font-semibold text-slate-900 dark:text-white">{example.description}</p>
+                                            <p className="text-base sm:text-lg font-semibold text-slate-900 dark:text-white">{example.description}</p>
                                         </div>
-                                        <div className="flex gap-1">
+                                        <div className="hidden sm:flex gap-1 shrink-0">
                                             <span className="w-2.5 h-2.5 rounded-full bg-rose-400" />
                                             <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
                                             <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
                                         </div>
                                     </header>
 
-                                    <div className="flex-1 p-6 flex flex-col gap-4">
+                                    <div className="flex-1 p-4 sm:p-6 flex flex-col gap-4">
                                         <div className="flex items-center justify-between text-xs font-mono uppercase text-slate-500 dark:text-slate-400">
                                             <span>{example.language}</span>
                                             <button
@@ -378,7 +378,7 @@ browser4-cli swarm result scrape-task-4`,
                     </div>
 
                     {/* Video Demos */}
-                    <div className="grid gap-8 md:grid-cols-2">
+                    <div className="grid grid-cols-1 gap-5 sm:gap-8 md:grid-cols-2">
                         <article className="group relative overflow-hidden rounded-3xl border bg-white/90 border-slate-200 shadow-lg shadow-slate-200/30 dark:border-slate-900/70 dark:bg-slate-900/50 dark:shadow-none">
                             <div className="aspect-video relative">
                                 <img src="https://img.youtube.com/vi/_BcryqWzVMI/0.jpg" alt="YouTube Demo" className="w-full h-full object-cover" />
@@ -393,7 +393,7 @@ browser4-cli swarm result scrape-task-4`,
                                     </a>
                                 </div>
                             </div>
-                            <div className="p-6">
+                            <div className="p-4 sm:p-6">
                                 <p className="text-sm text-slate-500 mb-1">{t('codeExamples.youtube.label')}</p>
                                 <h3 className="text-xl font-semibold text-slate-900 dark:text-white mb-2">{t('codeExamples.youtube.title')}</h3>
                                 <p className="text-slate-600 dark:text-slate-400 text-sm mb-4">{t('codeExamples.youtube.description')}</p>
@@ -418,7 +418,7 @@ browser4-cli swarm result scrape-task-4`,
                                     <span className="sr-only">Bilibili Demo</span>
                                 </a>
                             </div>
-                            <div className="p-6">
+                            <div className="p-4 sm:p-6">
                                 <p className="text-sm text-slate-500 mb-1">{t('codeExamples.bilibili.label')}</p>
                                 <h3 className="text-xl font-semibold text-slate-900 dark:text-white mb-2">{t('codeExamples.bilibili.title')}</h3>
                                 <p className="text-slate-600 dark:text-slate-400 text-sm mb-4">{t('codeExamples.bilibili.description')}</p>
@@ -446,12 +446,12 @@ browser4-cli swarm result scrape-task-4`,
                         </div>
 
                         {/* Install banner */}
-                        <div className="bg-gradient-to-r from-slate-900 to-slate-800 border border-slate-700 rounded-2xl p-6 shadow-lg dark:from-slate-950 dark:to-slate-900 dark:border-slate-800">
+                        <div className="bg-gradient-to-r from-slate-900 to-slate-800 border border-slate-700 rounded-2xl p-4 sm:p-6 shadow-lg dark:from-slate-950 dark:to-slate-900 dark:border-slate-800">
                             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
                                 <span className="shrink-0 px-3 py-1 bg-emerald-500/20 text-emerald-400 rounded-full text-xs font-semibold uppercase tracking-wide">
                                     {t('codeExamples.cli.installLabel')}
                                 </span>
-                                <code className="flex-1 font-mono text-sm text-emerald-300 bg-black/40 rounded-lg px-4 py-2 select-all">
+                                <code className="flex-1 min-w-0 font-mono text-sm text-emerald-300 bg-black/40 rounded-lg px-4 py-2 select-all break-all">
                                     {t('codeExamples.cli.installCommand')}
                                 </code>
                                 <button
@@ -470,7 +470,7 @@ browser4-cli swarm result scrape-task-4`,
                         </div>
 
                         {/* Command category grid */}
-                        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                        <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
                             {commandCategories.map((cat) => {
                                 const cc = categoryColorMap[cat.color];
                                 const Icon = categoryIcons[cat.catKey] ?? Terminal;
@@ -495,14 +495,14 @@ browser4-cli swarm result scrape-task-4`,
                     </div>
 
                     {/* Quickstart + Developer Toolbox */}
-                    <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_320px] items-center">
-                        <div className="bg-white border border-slate-200 rounded-3xl p-8 shadow-xl shadow-slate-200/30 dark:bg-slate-900/70 dark:border-slate-800 dark:shadow-none">
+                    <div className="grid grid-cols-1 gap-5 sm:gap-8 md:grid-cols-[minmax(0,1fr)_320px] items-center">
+                        <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-8 shadow-xl shadow-slate-200/30 dark:bg-slate-900/70 dark:border-slate-800 dark:shadow-none">
                             <p className="text-sm text-slate-500 uppercase tracking-[0.3em] mb-3">{t('codeExamples.quickstart.label')}</p>
-                            <h3 className="text-3xl font-bold text-slate-900 dark:text-white mb-4">{t('codeExamples.quickstart.title')}</h3>
+                            <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-4">{t('codeExamples.quickstart.title')}</h3>
                             <p className="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
                                 {t('codeExamples.quickstart.description')}
                             </p>
-                            <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 font-mono text-sm text-slate-100 space-y-2 overflow-x-auto dark:bg-slate-950">
+                            <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 font-mono text-sm text-slate-100 space-y-2 overflow-x-auto min-w-0 dark:bg-slate-950">
                                 <div className="text-slate-500 text-xs mb-1"># Via npm (requires Node.js)</div>
                                 <div><span className="text-slate-500">$</span> npm install -g browser4-cli</div>
                                 <div><span className="text-slate-500">$</span> browser4-cli install</div>
@@ -522,7 +522,7 @@ browser4-cli swarm result scrape-task-4`,
                             </a>
                         </div>
 
-                        <div className="bg-gradient-to-br from-emerald-50 via-sky-50 to-violet-50 border border-emerald-200 rounded-3xl p-8 text-center dark:from-emerald-500/10 dark:via-sky-500/10 dark:to-violet-500/10 dark:border-emerald-500/20">
+                        <div className="bg-gradient-to-br from-emerald-50 via-sky-50 to-violet-50 border border-emerald-200 rounded-3xl p-5 sm:p-8 text-center dark:from-emerald-500/10 dark:via-sky-500/10 dark:to-violet-500/10 dark:border-emerald-500/20">
                             <Terminal className="w-10 h-10 text-emerald-500 dark:text-emerald-300 mx-auto mb-4" />
                             <p className="text-slate-900 dark:text-white text-xl font-semibold mb-2">{t('codeExamples.developerToolbox.title')}</p>
                             <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-6">
