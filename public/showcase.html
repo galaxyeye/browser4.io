@@ -176,12 +176,10 @@
       <div class="space-y-2">
         <div id="installStep1" class="font-medium"></div>
         <div class="bg-slate-950 text-slate-100 rounded-lg p-3 font-mono text-xs overflow-x-auto"><code id="installStep1a"></code></div>
-        <div class="text-xs text-slate-500 dark:text-slate-400" id="installStep1b"></div>
-        <div class="bg-slate-950 text-slate-100 rounded-lg p-3 font-mono text-xs overflow-x-auto"><code id="installStep1c"></code></div>
       </div>
       <div class="space-y-2">
         <div id="installStep2" class="font-medium"></div>
-        <div class="bg-slate-950 text-slate-100 rounded-lg p-3 font-mono text-xs overflow-x-auto"><code>python -m browser4</code></div>
+        <div class="bg-slate-950 text-slate-100 rounded-lg p-3 font-mono text-xs overflow-x-auto"><code id="installStep2a"></code></div>
       </div>
       <div class="space-y-1.5">
         <p id="installStep3" class="text-slate-700 dark:text-slate-300 leading-relaxed"></p>
@@ -208,17 +206,15 @@ const STR = {
     chips: { all: '全部分类' },
     diffAll: '全部', diffEasy: '🟢 入门', diffMedium: '🟡 进阶', diffHard: '🔴 高级',
     difficulty: { easy: '入门', medium: '进阶', hard: '高级' },
-    card: { stack: '技术栈', showPrompt: '查看 Prompt', hidePrompt: '收起 Prompt', copy: '复制 Prompt', copied: '已复制', run: '立即访问', runTip: '已复制 Prompt，粘贴到 Web UI 运行' },
+    card: { stack: '技术栈', showPrompt: '查看 Prompt', hidePrompt: '收起 Prompt', copy: '复制 Prompt', copied: '已复制', run: '立即访问', runTip: 'Prompt 已传入 Web UI，按 Enter 即可运行' },
     empty: '没有找到匹配的案例',
     install: {
       title: 'Browser4 本地服务未启动',
-      desc: '检测到你的电脑上 Browser4 后端还没在运行。请按以下步骤启动：',
-      step1: '安装 browser4-cli（任选其一）：',
-      step1a: 'pip install browser4-cli',
-      step1b: '或：pip install browser4-agent[full]',
-      step2: '启动后端服务（包含 Web UI）：',
-      step3: '服务启动后，浏览器打开 http://localhost:18182/agent.html',
-      step4: '把刚才复制的 Prompt 粘贴到输入框，回车运行即可。',
+      desc: '检测到你的电脑上 Browser4 还没装好。按以下步骤安装即可运行本案例：',
+      step1: '安装 browser4-cli（需要 Node.js）：',
+      step2: '安装 Browser4 后端运行时包：',
+      step3: '之后任意 browser4-cli 命令会自动拉起后端，无需单独启动服务。',
+      step4: '再次点击"立即访问"即可在 Web UI 中运行刚才的 Prompt。',
       openHome: '查看完整安装指南',
     }
   },
@@ -230,17 +226,15 @@ const STR = {
     chips: { all: 'All categories' },
     diffAll: 'All', diffEasy: '🟢 Easy', diffMedium: '🟡 Medium', diffHard: '🔴 Hard',
     difficulty: { easy: 'Easy', medium: 'Medium', hard: 'Hard' },
-    card: { stack: 'Stack', showPrompt: 'Show Prompt', hidePrompt: 'Hide Prompt', copy: 'Copy Prompt', copied: 'Copied', run: 'Run Now', runTip: 'Prompt copied. Paste into the Web UI to run' },
+    card: { stack: 'Stack', showPrompt: 'Show Prompt', hidePrompt: 'Hide Prompt', copy: 'Copy Prompt', copied: 'Copied', run: 'Run Now', runTip: 'Prompt passed to Web UI — press Enter to run' },
     empty: 'No cases match your filters',
     install: {
-      title: 'Browser4 local service is not running',
-      desc: "We couldn't reach your local Browser4 backend. Start it with these steps:",
-      step1: 'Install browser4-cli (one of):',
-      step1a: 'pip install browser4-cli',
-      step1b: 'or: pip install browser4-agent[full]',
-      step2: 'Start the backend (includes the Web UI):',
-      step3: 'Once running, open http://localhost:18182/agent.html in your browser',
-      step4: 'Paste the copied Prompt into the input box and press Enter.',
+      title: 'Browser4 is not installed yet',
+      desc: "We couldn't reach your local Browser4 backend. Install it with these steps:",
+      step1: 'Install browser4-cli (requires Node.js):',
+      step2: 'Install the Browser4 backend runtime:',
+      step3: 'Any browser4-cli command brings up the backend automatically — no separate start needed.',
+      step4: 'Click "Run Now" again to open the Web UI with your Prompt prefilled.',
       openHome: 'Full installation guide',
     }
   }
@@ -562,10 +556,9 @@ function bindCards() {
       btn.classList.add('opacity-60', 'cursor-wait');
       const reachable = await checkLocalService();
       if (reachable) {
-        await copyToClipboard(prompt);
-        // Open Browser4 Web UI in a new tab
-        window.open('http://localhost:18182/agent.html', '_blank');
-        // Toast "已复制 Prompt，粘贴到 Web UI 运行"
+        // Open Browser4 Web UI with prompt prefilled
+        const url = 'http://localhost:18182/agent.html?prompt=' + encodeURIComponent(prompt);
+        window.open(url, '_blank');
         showToast(STR[LANG].card.runTip);
       } else {
         // Copy prompt too, so user can paste after installing
@@ -671,10 +664,9 @@ function openInstallModal() {
   document.getElementById('installTitle').textContent = s.title;
   document.getElementById('installDesc').textContent = s.desc;
   document.getElementById('installStep1').textContent = s.step1;
-  document.getElementById('installStep1a').textContent = s.step1a;
-  document.getElementById('installStep1b').textContent = s.step1b;
-  document.getElementById('installStep1c').textContent = s.step1c;
+  document.getElementById('installStep1a').textContent = LANG === 'zh' ? 'npm install -g browser4-cli' : 'npm install -g browser4-cli';
   document.getElementById('installStep2').textContent = s.step2;
+  document.getElementById('installStep2a').textContent = LANG === 'zh' ? 'browser4-cli install' : 'browser4-cli install';
   document.getElementById('installStep3').textContent = s.step3;
   document.getElementById('installStep4').textContent = s.step4;
   document.getElementById('installHome').textContent = s.openHome;
