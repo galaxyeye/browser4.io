@@ -86,6 +86,7 @@ export default function Hero() {
     const [adjectiveIndex, setAdjectiveIndex] = useState(() => Math.floor(Math.random() * ADJECTIVE_KEYS.length));
     const [copiedKey, setCopiedKey] = useState<string | null>(null);
     const [showAllMethods, setShowAllMethods] = useState(false);
+    const showcaseHref = `/showcase.html?lang=${i18n.language.startsWith('zh') ? 'zh' : 'en'}`;
     
     // Get translated verbs and calculate max width.
     // CJK characters are ~1em wide, Latin characters ~1ch wide.
@@ -180,7 +181,7 @@ export default function Hero() {
 
                 <div className="flex flex-wrap justify-center items-center gap-3 sm:gap-4 mb-10 sm:mb-14">
                     <a
-                        href="#code-examples"
+                        href={showcaseHref}
                         className="px-6 py-3 sm:px-10 sm:py-4 bg-sky-500 hover:bg-sky-400 text-white rounded-xl font-semibold transition-all transform hover:scale-[1.03] shadow-lg shadow-sky-500/30"
                     >
                         {t('hero.getStarted')}

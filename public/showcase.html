@@ -78,8 +78,30 @@
         Browser4 <span class="bg-gradient-to-r from-sky-500 via-violet-500 to-fuchsia-500 bg-clip-text text-transparent" data-i18n="hero.title">Showcase 案例集</span>
       </h1>
       <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 font-light max-w-2xl mx-auto leading-relaxed" data-i18n="hero.subtitle">
-        从日常浏览到集群爬取，从简单点击到 Agent 自主调研——每个案例都附带可直接运行的 Prompt。
+        从日常浏览到集群爬取，从简单点击到 Agent 自主调研——每个案例都附带一段大白话提示词，复制到任意智能体即可执行。
       </p>
+
+      <div class="mt-8 max-w-3xl mx-auto rounded-2xl border border-sky-500/25 bg-sky-500/5 p-5 sm:p-6 text-left dark:border-sky-400/20 dark:bg-sky-500/10" role="note">
+        <div class="flex items-start gap-3 sm:gap-4">
+          <div class="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-500/10 text-sky-600 dark:bg-sky-400/10 dark:text-sky-400" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <div class="min-w-0">
+            <p class="text-base font-semibold text-slate-900 dark:text-white" data-i18n="hero.noticeTitle">所有案例都是大白话提示词</p>
+            <p class="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300" data-i18n="hero.noticeDesc">不用写代码，也不用改脚本。复制任意案例的提示词，粘贴到你常用的任意 AI 智能体中即可执行；也可以点「在 Browser4 中运行」，交给 Browser4 自带的智能体直接执行。</p>
+            <div class="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-xs text-slate-600 dark:text-slate-400">
+              <span class="inline-flex items-center gap-1.5">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 shrink-0 text-emerald-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                <span data-i18n="hero.noticeAnyAgent">任意 AI 智能体：如 Claude、ChatGPT、Trae、WorkBuddy、Codex、OpenCode</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 shrink-0 text-emerald-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                <span data-i18n="hero.noticeBuiltinAgent">Browser4 自带智能体：点按钮直接运行</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -154,6 +176,9 @@
       </button>
     </div>
     <!-- Prompt -->
+    <div class="px-4 sm:px-5 py-2 border-b border-sky-500/15 bg-sky-500/5 dark:bg-sky-500/10">
+      <p class="text-[11px] leading-relaxed text-slate-600 dark:text-slate-300" data-i18n="modal.notice">这是大白话提示词：可复制到任意 AI 智能体中执行，也可在 Browser4 自带智能体中运行。</p>
+    </div>
     <div class="relative flex-1 min-w-0 min-h-0 overflow-hidden">
       <button id="modalCopy" type="button" class="absolute top-3 right-3 z-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800/85 hover:bg-slate-700 text-white text-xs font-medium transition" aria-label="Copy Prompt">
         <svg class="ic-copy w-3.5 h-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
@@ -207,17 +232,25 @@
 const STR = {
   zh: {
     title: '案例集',
-    hero: { title: 'Showcase 案例集', subtitle: '从日常浏览到集群爬取,从简单点击到 Agent 自主调研——每个案例都附带可直接运行的 Prompt。' },
+    hero: {
+      title: 'Showcase 案例集',
+      subtitle: '从日常浏览到集群爬取，从简单点击到 Agent 自主调研——每个案例都附带一段大白话提示词，复制到任意智能体即可执行。',
+      noticeTitle: '所有案例都是大白话提示词',
+      noticeDesc: '不用写代码，也不用改脚本。复制任意案例的提示词，粘贴到你常用的任意 AI 智能体中即可执行；也可以点「在 Browser4 中运行」，交给 Browser4 自带的智能体直接执行。',
+      noticeAnyAgent: '任意 AI 智能体：如 Claude、ChatGPT、Trae、WorkBuddy、Codex、OpenCode',
+      noticeBuiltinAgent: 'Browser4 自带智能体：点按钮直接运行'
+    },
     filter: { difficulty: '难度', reset: '重置筛选', label: '筛选' },
     searchPlaceholder: '搜索案例标题、描述或技术栈…',
     chips: { all: '全部分类' },
     diffAll: '全部', diffEasy: '🟢 入门', diffMedium: '🟡 进阶', diffHard: '🔴 高级',
     difficulty: { easy: '入门', medium: '进阶', hard: '高级' },
-    card: { stack: '技术栈', showPrompt: '查看 Prompt', hidePrompt: '收起 Prompt', copy: '复制 Prompt', copied: '已复制', run: '立即访问', runTip: 'Prompt 已传入 Web UI，按 Enter 即可运行' },
+    card: { stack: '技术栈', showPrompt: '查看提示词', hidePrompt: '收起提示词', copy: '复制提示词', copied: '已复制', run: '在 Browser4 中运行', runTip: '提示词已发送到 Browser4 自带智能体，按 Enter 即可运行' },
     empty: '没有找到匹配的案例',
+    modal: { notice: '这是大白话提示词：可复制到任意 AI 智能体中执行，也可在 Browser4 自带智能体中运行。' },
     install: {
       title: 'Browser4 本地服务未启动',
-      desc: '让你的 AI 智能体执行这句话即可自动安装并启动。完成后回到本页，重新点击「立即访问」即可运行案例：',
+      desc: '让你的 AI 智能体执行这句话即可自动安装并启动。完成后回到本页，重新点击「在 Browser4 中运行」即可运行案例：',
       promptLine: 'Read https://browser4.io/SKILL.md, install or upgrade browser4-cli, and run `browser4-cli open`.',
       copy: '复制',
       copied: '已复制',
@@ -227,17 +260,25 @@ const STR = {
   },
   en: {
     title: 'Showcase',
-    hero: { title: 'Showcase Cases', subtitle: 'From daily browsing to swarm crawling, from simple clicks to autonomous agent research — every case ships with a runnable prompt.' },
+    hero: {
+      title: 'Showcase Cases',
+      subtitle: 'From daily browsing to swarm crawling, from simple clicks to autonomous agent research — every case includes a plain-language prompt you can copy into any agent.',
+      noticeTitle: 'Every case is a plain-language prompt',
+      noticeDesc: 'No code and no scripts to edit. Copy any prompt and paste it into any AI agent you already use, or click "Run in Browser4" to hand it to Browser4’s built-in agent.',
+      noticeAnyAgent: 'Any AI agent: Claude, ChatGPT, Trae, WorkBuddy, Codex, OpenCode',
+      noticeBuiltinAgent: 'Browser4 built-in agent: one click to run'
+    },
     filter: { difficulty: 'Difficulty', reset: 'Reset', label: 'Filters' },
     searchPlaceholder: 'Search case title, description or stack…',
     chips: { all: 'All categories' },
     diffAll: 'All', diffEasy: '🟢 Easy', diffMedium: '🟡 Medium', diffHard: '🔴 Hard',
     difficulty: { easy: 'Easy', medium: 'Medium', hard: 'Hard' },
-    card: { stack: 'Stack', showPrompt: 'Show Prompt', hidePrompt: 'Hide Prompt', copy: 'Copy Prompt', copied: 'Copied', run: 'Run Now', runTip: 'Prompt passed to Web UI — press Enter to run' },
+    card: { stack: 'Stack', showPrompt: 'Show prompt', hidePrompt: 'Hide prompt', copy: 'Copy prompt', copied: 'Copied', run: 'Run in Browser4', runTip: 'Prompt sent to Browser4’s built-in agent — press Enter to run' },
     empty: 'No cases match your filters',
+    modal: { notice: 'This is a plain-language prompt: copy it into any AI agent, or run it in Browser4’s built-in agent.' },
     install: {
       title: 'Browser4 is not installed yet',
-      desc: 'Ask your favorite AI agent to run this line — it installs and starts everything. Then come back and click "Run Now" again:',
+      desc: 'Ask your favorite AI agent to run this line — it installs and starts everything. Then come back and click "Run in Browser4" again:',
       promptLine: 'Read https://browser4.io/SKILL.md, install or upgrade browser4-cli, and run `browser4-cli open`.',
       copy: 'Copy',
       copied: 'Copied',
@@ -253,6 +294,63 @@ const DIFFICULTY_META = {
   hard:   { color: 'text-rose-600    bg-rose-500/10    border-rose-500/25' },
 };
 
+/* ===== Settings storage (shared with the homepage) ===== */
+const LANG_KEY = 'b4-lang';
+const LEGACY_LANG_KEY = 'i18nextLng';
+const THEME_KEY = 'b4-theme';
+const LEGACY_THEME_KEY = 'browser4-theme';
+
+function normalizeLang(value) {
+  if (!value) return null;
+  const v = String(value).toLowerCase();
+  if (v.startsWith('zh')) return 'zh';
+  if (v.startsWith('en')) return 'en';
+  return null;
+}
+
+function readStoredLang() {
+  try {
+    const stored = normalizeLang(localStorage.getItem(LANG_KEY)) || normalizeLang(localStorage.getItem(LEGACY_LANG_KEY));
+    if (stored) localStorage.setItem(LANG_KEY, stored);
+    return stored;
+  } catch (e) {
+    return null;
+  }
+}
+
+function readStoredTheme() {
+  try {
+    const stored = localStorage.getItem(THEME_KEY);
+    if (stored === 'light' || stored === 'dark') return stored;
+    const legacy = localStorage.getItem(LEGACY_THEME_KEY);
+    if (legacy === 'light' || legacy === 'dark') {
+      localStorage.setItem(THEME_KEY, legacy);
+      return legacy;
+    }
+  } catch (e) { /* localStorage may be unavailable */ }
+  return null;
+}
+
+function getLang() {
+  const p = normalizeLang(new URLSearchParams(location.search).get('lang'));
+  if (p) return p;
+  const stored = readStoredLang();
+  if (stored) return stored;
+  return navigator.language.toLowerCase().startsWith('zh') ? 'zh' : 'en';
+}
+
+function getTheme() {
+  return readStoredTheme() || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+}
+
+function updateLangUrl(lang) {
+  try {
+    const url = new URL(location.href);
+    url.searchParams.set('lang', lang);
+    history.replaceState(null, '', url.pathname + url.search + url.hash);
+  } catch (e) { /* ignore */ }
+}
+
 /* ===== State ===== */
 let LANG = getLang();        // 'zh' or 'en'
 let THEME = getTheme();      // 'light' or 'dark'
@@ -261,39 +359,77 @@ let DIFF_FILTER = 'all';
 let ACTIVE_CAT = null;
 let SEARCH = '';
 
-function getLang() {
-  const p = new URLSearchParams(location.search).get('lang');
-  if (p === 'zh' || p === 'en') return p;
-  const stored = localStorage.getItem('b4-lang');
-  if (stored === 'zh' || stored === 'en') return stored;
-  if (navigator.language.startsWith('zh')) return 'zh';
-  return 'en';
-}
-function getTheme() {
-  const stored = localStorage.getItem('b4-theme');
-  if (stored === 'light' || stored === 'dark') return stored;
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-}
+// Persist an explicitly selected ?lang=... so the homepage picks up the same language.
+try { localStorage.setItem(LANG_KEY, LANG); } catch (e) { /* ignore */ }
 
 /* ===== Init ===== */
 document.documentElement.lang = LANG === 'zh' ? 'zh-CN' : 'en';
 applyTheme();
 bindTopBar();
+bindSettingsSync();
+updateTopBarLabels();
+updateFilterSummary();
 fetch('/showcase-cases.json').then(r => r.json()).then(onData).catch(err => {
   document.getElementById('sections').innerHTML = '<p class="text-center text-rose-500 py-20">Failed to load showcase data.</p>';
   console.error(err);
 });
 
 function applyTheme() {
+  document.documentElement.classList.toggle('dark', THEME === 'dark');
+  document.documentElement.style.colorScheme = THEME;
   if (THEME === 'dark') {
-    document.documentElement.classList.add('dark');
     document.getElementById('iconSun').classList.remove('hidden');
     document.getElementById('iconMoon').classList.add('hidden');
   } else {
-    document.documentElement.classList.remove('dark');
     document.getElementById('iconSun').classList.add('hidden');
     document.getElementById('iconMoon').classList.remove('hidden');
   }
+}
+
+function bindSettingsSync() {
+  // Keep language and theme in sync with the homepage (and other tabs).
+  window.addEventListener('storage', (event) => {
+    if (event.key === LANG_KEY || event.key === LEGACY_LANG_KEY) {
+      const next = normalizeLang(event.newValue);
+      if (next && next !== LANG) {
+        LANG = next;
+        try { localStorage.setItem(LANG_KEY, LANG); } catch (e) { /* ignore */ }
+        updateLangUrl(LANG);
+        document.documentElement.lang = LANG === 'zh' ? 'zh-CN' : 'en';
+        render();
+      }
+    }
+
+    if (event.key === THEME_KEY || event.key === LEGACY_THEME_KEY) {
+      const next = event.newValue;
+      if ((next === 'light' || next === 'dark') && next !== THEME) {
+        THEME = next;
+        applyTheme();
+      }
+    }
+  });
+
+  // Re-read preferences when the page is restored from the back/forward cache.
+  window.addEventListener('pageshow', (event) => {
+    if (!event.persisted) return;
+    const storedLang = readStoredLang();
+    const storedTheme = readStoredTheme();
+    let needsRender = false;
+
+    if (storedLang && storedLang !== LANG) {
+      LANG = storedLang;
+      updateLangUrl(LANG);
+      document.documentElement.lang = LANG === 'zh' ? 'zh-CN' : 'en';
+      needsRender = true;
+    }
+
+    if (storedTheme && storedTheme !== THEME) {
+      THEME = storedTheme;
+      applyTheme();
+    }
+
+    if (needsRender) render();
+  });
 }
 
 function bindTopBar() {
@@ -301,7 +437,7 @@ function bindTopBar() {
   document.getElementById('btnLangEn').addEventListener('click', () => setLang('en'));
   document.getElementById('btnTheme').addEventListener('click', () => {
     THEME = THEME === 'dark' ? 'light' : 'dark';
-    localStorage.setItem('b4-theme', THEME);
+    try { localStorage.setItem(THEME_KEY, THEME); } catch (e) { /* ignore */ }
     applyTheme();
   });
 
@@ -354,11 +490,8 @@ function bindTopBar() {
 
 function setLang(l) {
   LANG = l;
-  localStorage.setItem('b4-lang', l);
-  // update URL
-  const url = new URL(location.href);
-  url.searchParams.set('lang', l);
-  history.replaceState(null, '', url.pathname + url.search + url.hash);
+  try { localStorage.setItem(LANG_KEY, l); } catch (e) { /* ignore */ }
+  updateLangUrl(l);
   document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
   render();
 }
@@ -372,6 +505,8 @@ function onData(data) {
 function render() {
   updateTopBarLabels();
   updateFilterSummary();
+  if (!DATA) return;
+
   // Hero stats
   const totalCats = DATA.categories.length;
   const totalCases = DATA.categories.reduce((a, c) => a + c.examples.length, 0);

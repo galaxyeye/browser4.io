@@ -38,8 +38,8 @@
     },
     "install": {
       "label": "Installation",
-      "aiMethod": "Ask your favorite AI agent (like dsh, Claude, Codex, WorkBuddy, or OpenCode) to do this:",
-      "aiInstruction": "Read https://browser4.io/SKILL.md, install or upgrade browser4-cli — and you're ready for browser automation.",
+      "aiMethod": "Ask your favorite AI agent (like Browser4 Harness, WorkBuddy, Muse, Trae, Claude, Codex, or OpenCode) to do this",
+      "aiInstruction": "Install or upgrade browser4-cli by following https://browser4.io/SKILL.md, and you'll have a browser agent that covers every scenario.",
       "recommendedBadge": "Recommended",
       "npmMethod": "npm (requires Node.js)",
       "npmInstall": "npm install -g browser4-cli && browser4-cli install",
@@ -337,53 +337,43 @@
     "copied": "Copied"
   },
   "webConsole": {
-    "badge": "Web Agent Console",
-    "title": "A web console built into the backend",
-    "subtitle": "Run tasks, watch every step live, steer mid-run and read formatted results — no terminal or extra install required.",
+    "badge": "Browser4 Harness · b4h",
+    "title": "Browser4 Agent",
+    "subtitle": "A general-purpose agent like WorkBuddy, deeply optimized for using the browser. Start the backend, open http://localhost:18182/, and use it just like WorkBuddy.",
+    "aliases": "Browser4 Agent = Browser4 Harness = B4 Agent, also known as B4 or b4h.",
     "quickstart": {
-      "label": "Open in three steps",
-      "step1": "Make sure the backend is running — it serves the page.",
-      "step2": "Open agent.html in any browser.",
-      "step3": "Type a task and press Ctrl+Enter. A bare Enter is just a newline.",
+      "label": "Get started",
+      "step1": "Start the Browser4 backend.",
+      "step2": "Open http://localhost:18182/ in your browser.",
+      "step3": "Give it a browser task in plain language, just like you would with WorkBuddy.",
       "commandLabel": "Check the backend",
       "copy": "Copy",
       "copied": "Copied",
-      "note": "The console ships with the runtime bundle: no install, no login, no build step. If you changed the port, replace 18182 with yours."
+      "urlLabel": "Open",
+      "note": "The backend serves it once it starts — no extra client or login. If you changed the port, replace 18182 with yours."
     },
-    "areas": {
-      "sidebar": {
-        "title": "Sidebar — sessions",
-        "description": "Lists every session the backend remembers, grouped by workspace. Click one to switch and restore its conversation context."
+    "capabilities": {
+      "general": {
+        "title": "General-purpose",
+        "description": "Like WorkBuddy, it understands goals, plans steps, uses tools and delivers results — not limited to fixed scripts."
       },
-      "composer": {
-        "title": "Composer",
-        "description": "Type a task, choose the workspace, submit with Ctrl+Enter. While a task runs the same button stops it, and a typed line steers the running step."
+      "browser": {
+        "title": "Built for the browser",
+        "description": "Optimized for real web work: opening, clicking, filling, extracting and coordinating tabs, with more reliable and faster results."
       },
-      "run": {
-        "title": "Run panel — live trace",
-        "description": "Streams SSE events: each stated intent becomes a card with its tool calls folded underneath; expand a card or keep an intent-only reading view."
-      },
-      "result": {
-        "title": "Result card",
-        "description": "Status badge, model-written title, the original instruction and a Markdown conclusion, followed by evidence sections in a two-column grid."
-      },
-      "appearance": {
-        "title": "Light / dark",
-        "description": "Follows your OS by default and can be pinned in Settings. The first paint already uses the right palette, so there is no flash."
-      },
-      "session": {
-        "title": "Session handoff",
-        "description": "The page accepts a session or task from the URL, so a link from the terminal lands on the exact same conversation."
+      "instant": {
+        "title": "Open and go",
+        "description": "Start the backend, open http://localhost:18182/, and begin just like WorkBuddy — no extra setup."
       }
     },
     "notes": {
-      "session": {
-        "title": "Same session as the terminal",
-        "description": "agent run -i prints a web console link with the session id in its banner. Open it and the sidebar, context and task list are already in place; the page also accepts ?session= and ?task= directly."
+      "general": {
+        "title": "A truly general agent",
+        "description": "b4h doesn't just run browser commands; it plans, reasons, organizes and delivers like a general assistant."
       },
-      "unattended": {
-        "title": "Unattended by design",
-        "description": "The console submits under the backend's unattended access policy, so it does not ask for per-action approval. Use agent run -i and /approve when you want to confirm each step."
+      "browser": {
+        "title": "The browser is its home turf",
+        "description": "It understands page structure, interactions and the boundaries of web tasks, making browser fluency a default capability."
       }
     }
   },

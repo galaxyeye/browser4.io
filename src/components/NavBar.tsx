@@ -19,7 +19,8 @@ export const navLinks = [
 export default function NavBar() {
     const [open, setOpen] = useState(false);
     const { isDark, toggleTheme } = useTheme();
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
+    const showcaseHref = `/showcase.html?lang=${i18n.language.startsWith('zh') ? 'zh' : 'en'}`;
 
     const toggle = () => setOpen((prev) => !prev);
     const handleNavClick = () => setOpen(false);
@@ -37,7 +38,7 @@ export default function NavBar() {
                     {navLinks.map((link) => (
                         <a
                             key={link.href}
-                            href={link.href}
+                            href={link.href === '/showcase.html' ? showcaseHref : link.href}
                             className="transition hover:text-current"
                             target={link.external ? '_blank' : undefined}
                             rel={link.external ? 'noopener noreferrer' : undefined}
@@ -73,7 +74,7 @@ export default function NavBar() {
                         </span>
                     </a>
                     <a
-                        href="#code-examples"
+                        href={showcaseHref}
                         className="px-5 py-2 text-sm font-semibold text-white rounded-xl bg-gradient-to-r from-sky-500 to-violet-500 hover:from-sky-400 hover:to-violet-400"
                     >
                         {t('nav.getStarted')}
@@ -100,7 +101,7 @@ export default function NavBar() {
                     {navLinks.map((link) => (
                         <a
                             key={link.href}
-                            href={link.href}
+                            href={link.href === '/showcase.html' ? showcaseHref : link.href}
                             onClick={handleNavClick}
                             className="py-1"
                             target={link.external ? '_blank' : undefined}
@@ -123,7 +124,7 @@ export default function NavBar() {
                         <GitHubStars alt={t('nav.starOnGitHub')} />
                     </a>
                     <a
-                        href="#code-examples"
+                        href={showcaseHref}
                         onClick={handleNavClick}
                         className="px-4 py-2 rounded-xl bg-gradient-to-r from-sky-500 to-violet-500 text-white text-center font-semibold"
                     >

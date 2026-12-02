@@ -38,8 +38,8 @@
     },
     "install": {
       "label": "安装指南",
-      "aiMethod": "让你常用的 AI 智能体（如 dsh、Claude、Codex、WorkBuddy 或 OpenCode）来执行：",
-      "aiInstruction": "阅读 https://browser4.io/SKILL.md，安装或升级 browser4-cli——即刻开启浏览器自动化。",
+      "aiMethod": "让你常用的 AI 智能体（如 Browser4 Harness、WorkBuddy、Muse、Trae、Claude、Codex 或 OpenCode）来执行",
+      "aiInstruction": "根据 https://browser4.io/SKILL.md 安装或升级 browser4-cli，即刻拥有全场景覆盖的浏览器智能体。",
       "recommendedBadge": "推荐",
       "npmMethod": "npm（需要 Node.js）",
       "npmInstall": "npm install -g browser4-cli && browser4-cli install",
@@ -337,53 +337,43 @@
     "copied": "已复制"
   },
   "webConsole": {
-    "badge": "网页 Agent 控制台",
-    "title": "后端自带的网页控制台",
-    "subtitle": "提交任务、实时查看每一步、中途插话、阅读排版好的结果——无需终端，也无需额外安装。",
+    "badge": "Browser4 Harness · b4h",
+    "title": "Browser4 智能体",
+    "subtitle": "和 WorkBuddy 一样是通用智能体，但专门针对「浏览器使用」深度优化。启动后台后，打开 http://localhost:18182/，就能像使用 WorkBuddy 一样把任务交给它。",
+    "aliases": "Browser4 智能体 = Browser4 Harness = B4 智能体，简称 B4 或 b4h。",
     "quickstart": {
-      "label": "三步打开",
-      "step1": "确认后端正在运行——页面由它提供。",
-      "step2": "用任意浏览器打开 agent.html。",
-      "step3": "写一句任务，按 Ctrl+Enter 提交；单独按 Enter 只是换行。",
-      "commandLabel": "确认后端",
+      "label": "开始使用",
+      "step1": "启动 Browser4 后台。",
+      "step2": "用浏览器打开 http://localhost:18182/。",
+      "step3": "像和 WorkBuddy 对话一样，直接用大白话交代你的浏览器任务。",
+      "commandLabel": "确认后台",
       "copy": "复制",
       "copied": "已复制",
-      "note": "控制台随运行时包一起分发：无需安装、无需登录、无需构建。改过端口的话，把 18182 换成你的端口。"
+      "urlLabel": "打开地址",
+      "note": "后端启动后即可访问，无需额外安装客户端或登录；改过端口的话，把 18182 换成你的端口。"
     },
-    "areas": {
-      "sidebar": {
-        "title": "侧边栏——会话",
-        "description": "按工作区分组列出后端记得的所有会话，点击即可切换，并恢复该会话的对话上下文。"
+    "capabilities": {
+      "general": {
+        "title": "通用智能体",
+        "description": "和 WorkBuddy 一样理解目标、拆解步骤、调用工具并交付结果，不局限于固定脚本。"
       },
-      "composer": {
-        "title": "输入区",
-        "description": "写任务、选工作区，按 Ctrl+Enter 提交。任务运行时同一个按钮变成停止；此时输入一句话则作为插话，纠正正在进行的这一步。"
+      "browser": {
+        "title": "为浏览器而生",
+        "description": "针对真实网页操作优化：打开、点击、填写、提取、跨标签协作，网页任务更稳更快。"
       },
-      "run": {
-        "title": "执行过程——实时追溯",
-        "description": "订阅 SSE 事件流：模型每说一句「下一步意图」就展开成一张卡片，背后的工具调用折叠在下面，可逐条展开或只看意图。"
-      },
-      "result": {
-        "title": "结果卡片",
-        "description": "状态徽标、模型写的标题、任务原文与 Markdown 结论，随后以双列网格展示关键发现、字段、写出的文件、链接等证据。"
-      },
-      "appearance": {
-        "title": "浅色 / 深色",
-        "description": "默认跟随系统，也可以在设置里固定。首次渲染就用正确的配色，不会出现深色闪屏。"
-      },
-      "session": {
-        "title": "会话衔接",
-        "description": "页面可从 URL 接收会话或任务，所以终端里打印的链接打开后，落在完全相同的会话上。"
+      "instant": {
+        "title": "打开就能用",
+        "description": "启动后台后访问 http://localhost:18182/，像使用 WorkBuddy 一样直接开始，无需额外配置。"
       }
     },
     "notes": {
-      "session": {
-        "title": "与终端共享同一个会话",
-        "description": "agent run -i 的横幅会打印带会话 id 的网页链接。点开后侧边栏、对话上下文和任务列表都已就位；页面也直接支持 ?session= 与 ?task=。"
+      "general": {
+        "title": "一个真正的通用智能体",
+        "description": "b4h 不只是执行浏览器指令，也能像通用助手一样规划、推理、整理和交付。"
       },
-      "unattended": {
-        "title": "按无人值守策略提交",
-        "description": "控制台按后端的无人值守访问策略执行，不会弹逐项审批。需要逐步确认时，请使用 agent run -i 的 /approve。"
+      "browser": {
+        "title": "浏览器是它的主场",
+        "description": "它更懂页面结构、交互方式和网页任务边界，把「会用浏览器」变成默认能力。"
       }
     }
   },
