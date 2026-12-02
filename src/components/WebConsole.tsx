@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import { Bot, Check, Copy, Globe, Sparkles, Zap } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { useTheme } from '../theme/ThemeProvider';
 
 const B4H_URL = 'http://localhost:18182/';
 
 export default function WebConsole() {
-    const { t } = useTranslation();
-    const { isDark } = useTheme();
+    const { t, i18n } = useTranslation();
     const [copied, setCopied] = useState(false);
+    const lang = i18n.language.startsWith('zh') ? 'zh' : 'en';
+    const showcaseHref = `/showcase.html?lang=${lang}`;
 
     const steps = [
         t('webConsole.quickstart.step1'),
@@ -22,6 +22,17 @@ export default function WebConsole() {
         { icon: Zap, key: 'instant' }
     ];
 
+    const scenarios = [
+        { id: 'web', key: 'web', emoji: '🌐' },
+        { id: 'form', key: 'form', emoji: '✍️' },
+        { id: 'extract', key: 'extract', emoji: '📊' },
+        { id: 'ecommerce', key: 'ecommerce', emoji: '🛒' },
+        { id: 'compare', key: 'compare', emoji: '⚖️' },
+        { id: 'swarm', key: 'swarm', emoji: '🐝' },
+        { id: 'agent', key: 'agent', emoji: '🤖' },
+        { id: 'visual', key: 'visual', emoji: '📸' }
+    ];
+
     const handleCopy = () => {
         navigator.clipboard.writeText(B4H_URL);
         setCopied(true);
@@ -29,7 +40,7 @@ export default function WebConsole() {
     };
 
     return (
-        <section id="web-console" className="relative overflow-hidden py-16 sm:py-24 bg-white text-slate-900 dark:bg-slate-900 dark:text-white">
+        <section id="web-console" className="relative overflow-hidden scroll-mt-20 py-16 sm:py-24 bg-white text-slate-900 dark:bg-slate-900 dark:text-white">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_85%_10%,rgba(14,165,233,0.10),transparent_55%)] dark:bg-[radial-gradient(circle_at_85%_10%,rgba(14,165,233,0.08),transparent_55%)]" />
 
             <div className="relative max-w-7xl mx-auto px-4 sm:px-6">
@@ -111,23 +122,45 @@ export default function WebConsole() {
                     </div>
                 </div>
 
-                <div className="mt-5 sm:mt-8 grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2">
-                    <article className={`rounded-2xl border p-5 sm:p-6 ${
-                        isDark ? 'border-slate-800 bg-slate-950/50' : 'border-slate-200 bg-slate-50'
-                    }`}>
-                        <h3 className="text-lg font-semibold mb-2">{t('webConsole.notes.general.title')}</h3>
-                        <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                            {t('webConsole.notes.general.description')}
-                        </p>
-                    </article>
-                    <article className={`rounded-2xl border p-5 sm:p-6 ${
-                        isDark ? 'border-emerald-500/20 bg-emerald-500/5' : 'border-emerald-200 bg-emerald-50/60'
-                    }`}>
-                        <h3 className="text-lg font-semibold mb-2">{t('webConsole.notes.browser.title')}</h3>
-                        <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                            {t('webConsole.notes.browser.description')}
-                        </p>
-                    </article>
+                <div className="mt-10 sm:mt-14">
+                    <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+                        <div>
+                            <p className="text-xs font-medium uppercase tracking-[0.3em] text-slate-500">showcase</p>
+                            <h3 className="mt-2 text-2xl sm:text-3xl font-bold">{t('webConsole.scenarios.label')}</h3>
+                            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{t('webConsole.scenarios.description')}</p>
+                        </div>
+                        <a
+                            href={showcaseHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 text-sm font-medium text-sky-600 hover:text-sky-500 dark:text-sky-400 dark:hover:text-sky-300"
+                        >
+                            {t('webConsole.scenarios.viewAll')}
+                            <span aria-hidden="true">→</span>
+                        </a>
+                    </div>
+
+                    <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                        {scenarios.map((scenario) => (
+                            <a
+                                key={scenario.id}
+                                href={`${showcaseHref}#${scenario.id}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="group flex items-start gap-3 rounded-2xl border border-slate-200 bg-white/85 p-4 transition hover:-translate-y-0.5 hover:border-sky-500/40 dark:border-slate-800 dark:bg-slate-900/50"
+                            >
+                                <span className="text-xl leading-none" aria-hidden="true">{scenario.emoji}</span>
+                                <span className="min-w-0">
+                                    <span className="block text-sm font-semibold text-slate-900 group-hover:text-sky-600 dark:text-white dark:group-hover:text-sky-400">
+                                        {t(`webConsole.scenarios.${scenario.key}.title`)}
+                                    </span>
+                                    <span className="mt-1 block text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                                        {t(`webConsole.scenarios.${scenario.key}.description`)}
+                                    </span>
+                                </span>
+                            </a>
+                        ))}
+                    </div>
                 </div>
             </div>
         </section>

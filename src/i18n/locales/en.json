@@ -3,7 +3,7 @@
     "home": "Home",
     "features": "Features",
     "capabilities": "Capabilities",
-    "code": "Code",
+    "agents": "Agents",
     "useCases": "Use Cases",
     "vision": "Vision",
     "showcase": "Showcase",
@@ -156,14 +156,14 @@
     "pillars": {
       "aiAgents": {
         "tag": "AI & Agents",
-        "title": "Autonomous Browser Agents",
-        "summary": "Real-time perception, reasoning, and multi-agent orchestration keep the agent on course.",
-        "bullet1": "Chain-of-thought planning",
-        "bullet2": "LLM + vision mixed context",
-        "bullet3": "Multi-agent collaboration",
+        "title": "Autonomous Browser Agent",
+        "summary": "Browser4 Harness is a general-purpose agent like WorkBuddy, with the browser as its first-class tool: it understands goals, plans steps, operates pages, and verifies its own work as it goes.",
+        "bullet1": "Goal-driven planning for multi-step web tasks",
+        "bullet2": "DOM + vision for genuine page understanding",
+        "bullet3": "Observe → act → verify in a reliable loop",
         "stat": "50+",
-        "statLabel": "Concurrent agents per node",
-        "footnote": "Core value: end-to-end reasoning plus reliable execution loops"
+        "statLabel": "Concurrent browser agents per node",
+        "footnote": "General-agent reasoning plus browser-specific optimization — built to understand complex goals and reliably complete real web work."
       },
       "workflow": {
         "tag": "Automation & RPA",
@@ -363,17 +363,44 @@
       },
       "instant": {
         "title": "Open and go",
-        "description": "Start the backend, open http://localhost:18182/, and begin just like WorkBuddy — no extra setup."
+        "description": "Start the backend, open http://localhost:18182/, and begin just like WorkBuddy — all you need is an API key."
       }
     },
-    "notes": {
-      "general": {
-        "title": "A truly general agent",
-        "description": "b4h doesn't just run browser commands; it plans, reasons, organizes and delivers like a general assistant."
+    "scenarios": {
+      "label": "Scenarios it handles",
+      "description": "Drawn from real showcase cases — from everyday browsing to swarm collection, b4h covers the full browser workflow.",
+      "viewAll": "Browse all cases",
+      "web": {
+        "title": "Browse & summarize",
+        "description": "Open, read, cross-search and distill web pages."
       },
-      "browser": {
-        "title": "The browser is its home turf",
-        "description": "It understands page structure, interactions and the boundaries of web tasks, making browser fluency a default capability."
+      "form": {
+        "title": "Forms & workflows",
+        "description": "Click, type, select and drag through real websites."
+      },
+      "extract": {
+        "title": "Extract & export",
+        "description": "Pull structured data and export JSON / CSV."
+      },
+      "ecommerce": {
+        "title": "E-commerce & research",
+        "description": "Collect products, compare prices and monitor competitors."
+      },
+      "compare": {
+        "title": "Compare & report",
+        "description": "Compare multiple pages in parallel and report the differences."
+      },
+      "swarm": {
+        "title": "Batch & parallel",
+        "description": "Run many browser contexts for bulk collection."
+      },
+      "agent": {
+        "title": "Autonomous tasks",
+        "description": "Describe a complex goal in plain language and let it plan and finish."
+      },
+      "visual": {
+        "title": "Visual & file output",
+        "description": "Screenshots, PDF, JSON, CSV and Markdown, delivered."
       }
     }
   },

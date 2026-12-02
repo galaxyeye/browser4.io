@@ -50,9 +50,9 @@ function App() {
                 <>
                     <Hero />
                     <Features />
+                    <WebConsole />
                     <Capabilities />
                     <CodeExamples />
-                    <WebConsole />
                     <UseCases />
                     <Vision />
                 </>

@@ -182,6 +182,8 @@ export default function Hero() {
                 <div className="flex flex-wrap justify-center items-center gap-3 sm:gap-4 mb-10 sm:mb-14">
                     <a
                         href={showcaseHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="px-6 py-3 sm:px-10 sm:py-4 bg-sky-500 hover:bg-sky-400 text-white rounded-xl font-semibold transition-all transform hover:scale-[1.03] shadow-lg shadow-sky-500/30"
                     >
                         {t('hero.getStarted')}

@@ -58,8 +58,8 @@ const getPillars = (t: (key: string) => string) => [
             {
                 label: 'Agent run',
                 language: 'bash',
-                code: `# Submit a natural-language task
-browser4-cli agent run "Go to amazon.com, search for pens, compare the first 4, write result to markdown"
+                code: `# Submit a goal in plain language
+browser4-cli agent run "Open Hacker News, read the top 5 AI stories and their discussions, then write a Markdown brief comparing the main viewpoints"
 
 # Poll progress
 browser4-cli agent status agent-task-1

@@ -8,8 +8,8 @@ import GitHubStars from './GitHubStars';
 export const navLinks = [
     { label: 'nav.home', href: '#hero' },
     { label: 'nav.features', href: '#features' },
+    { label: 'nav.agents', href: '#web-console' },
     { label: 'nav.capabilities', href: '#capabilities' },
-    { label: 'nav.code', href: '#code-examples' },
     { label: 'nav.showcase', href: '/showcase.html', external: true },
     { label: 'nav.useCases', href: '#use-cases' },
     { label: 'nav.vision', href: '#vision' },
@@ -75,6 +75,8 @@ export default function NavBar() {
                     </a>
                     <a
                         href={showcaseHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="px-5 py-2 text-sm font-semibold text-white rounded-xl bg-gradient-to-r from-sky-500 to-violet-500 hover:from-sky-400 hover:to-violet-400"
                     >
                         {t('nav.getStarted')}
@@ -126,6 +128,8 @@ export default function NavBar() {
                     <a
                         href={showcaseHref}
                         onClick={handleNavClick}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="px-4 py-2 rounded-xl bg-gradient-to-r from-sky-500 to-violet-500 text-white text-center font-semibold"
                     >
                         {t('nav.getStarted')}

@@ -3,7 +3,7 @@
     "home": "首页",
     "features": "特性",
     "capabilities": "能力",
-    "code": "代码",
+    "agents": "智能体",
     "useCases": "使用案例",
     "vision": "愿景",
     "showcase": "案例集",
@@ -157,13 +157,13 @@
       "aiAgents": {
         "tag": "AI与智能体",
         "title": "自主浏览器智能体",
-        "summary": "实时感知、推理和多智能体编排，保持智能体在正确轨道上。",
-        "bullet1": "思维链规划",
-        "bullet2": "LLM + 视觉混合上下文",
-        "bullet3": "多智能体协作",
+        "summary": "Browser4 Harness 像 WorkBuddy 一样是通用智能体，但把浏览器作为第一等工具：理解目标、规划步骤、操作页面，并在执行中自我校验。",
+        "bullet1": "目标驱动：自主拆解多步网页任务",
+        "bullet2": "DOM + 视觉双通道，真正看懂页面",
+        "bullet3": "观察 → 操作 → 校验，闭环可靠执行",
         "stat": "50+",
-        "statLabel": "单节点并发智能体数",
-        "footnote": "核心价值：端到端推理加可靠执行循环"
+        "statLabel": "单节点并发浏览器智能体",
+        "footnote": "通用智能体能力 + 浏览器场景优化：既能理解复杂目标，也能稳定完成真实网页操作。"
       },
       "workflow": {
         "tag": "自动化与RPA",
@@ -363,17 +363,44 @@
       },
       "instant": {
         "title": "打开就能用",
-        "description": "启动后台后访问 http://localhost:18182/，像使用 WorkBuddy 一样直接开始，无需额外配置。"
+        "description": "启动后台后访问 http://localhost:18182/，像使用 WorkBuddy 一样直接开始，仅需配置 API KEY。"
       }
     },
-    "notes": {
-      "general": {
-        "title": "一个真正的通用智能体",
-        "description": "b4h 不只是执行浏览器指令，也能像通用助手一样规划、推理、整理和交付。"
+    "scenarios": {
+      "label": "覆盖的典型场景",
+      "description": "以下场景来自 showcase 的真实案例，从日常浏览到集群采集，b4h 能接住完整的浏览器工作流。",
+      "viewAll": "查看全部案例",
+      "web": {
+        "title": "网页浏览与提炼",
+        "description": "打开、阅读、跨站搜索并总结网页内容。"
       },
-      "browser": {
-        "title": "浏览器是它的主场",
-        "description": "它更懂页面结构、交互方式和网页任务边界，把「会用浏览器」变成默认能力。"
+      "form": {
+        "title": "表单与业务流程",
+        "description": "点击、输入、选择、拖拽，完成真实网站操作。"
+      },
+      "extract": {
+        "title": "数据提取与导出",
+        "description": "从页面精准抽取结构化数据，导出 JSON / CSV。"
+      },
+      "ecommerce": {
+        "title": "电商与竞品调研",
+        "description": "商品采集、跨站比价、竞品监控一条链路完成。"
+      },
+      "compare": {
+        "title": "多页对比与报告",
+        "description": "并行打开多个页面，比较差异并输出报告。"
+      },
+      "swarm": {
+        "title": "批量采集与并行",
+        "description": "多浏览器上下文并发，批量抓取自动调度。"
+      },
+      "agent": {
+        "title": "自主任务执行",
+        "description": "一句自然语言交代复杂任务，自主规划并完成。"
+      },
+      "visual": {
+        "title": "视觉与文件交付",
+        "description": "截图、PDF、JSON、CSV、Markdown 直接交付。"
       }
     }
   },
