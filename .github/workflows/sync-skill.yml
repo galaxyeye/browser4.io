@@ -20,10 +20,13 @@ jobs:
           SOURCE_REPO: platonai/Browser4
           SOURCE_PATH: skills/browser4-cli
           SHA_FILE: public/.skill-sha
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
 
           LATEST_SHA=$(curl -fsSL \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
             "https://api.github.com/repos/${SOURCE_REPO}/commits?path=${SOURCE_PATH}&per_page=1" \
             | jq -r '.[0].sha // ""')
 
@@ -55,6 +58,7 @@ jobs:
           SOURCE_REPO: platonai/Browser4
           SOURCE_PATH: skills/browser4-cli
           TARGET_DIR: public
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
 
@@ -69,7 +73,10 @@ jobs:
 
             local url="https://api.github.com/repos/${repo}/contents/${path}?per_page=1000"
             local items
-            items=$(curl -fsSL -H "Accept: application/vnd.github+json" "$url")
+            items=$(curl -fsSL \
+              -H "Accept: application/vnd.github+json" \
+              -H "Authorization: Bearer ${GH_TOKEN}" \
+              "$url")
 
             echo "$items" | jq -r '.[]? | "\(.type)\t\(.name)\t\(.download_url // "")"' | while IFS=$'\t' read -r type name download_url; do
               if [ "$type" = "file" ]; then
